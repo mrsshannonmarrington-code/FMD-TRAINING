@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Started with the Budget Planning and Tracking Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#14202e;--mute:#4b5a68;--navy:#13294b;--teal:#0b6f75;--tealbg:#e8f4f4;--panel:#f5f8fa;--line:#d5dee3;--ok:#1b7a3a;--okbg:#e8f5ec;--warn:#8a5d00;--warnbg:#fdf5e2;--bad:#b3261e;--badbg:#fcebea;--bud:#3fae5a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;background:#ffffff}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+p{margin:0 0 1em}
+.scroll{overflow-x:auto}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#fff;border-bottom:4px solid var(--teal);padding:14px max(16px,3vw)}
+.top .row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;max-width:1320px;margin:0 auto}
+.top b{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(18px,2.4vw,24px);font-weight:600;line-height:1.15;color:var(--navy)}
+.top small{display:block;color:var(--mute);font-size:13px}
+.prog{flex:1 1 220px;max-width:360px}
+.prog span{font-size:13px;color:var(--mute)}
+.bar{height:8px;background:#e3eaee;border-radius:4px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .4s}
+.pv{background:var(--warnbg);color:var(--warn);border-bottom:1px solid var(--line);padding:8px max(16px,3vw);font-size:14px}
+.pv .row{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.pv button{background:#fff;border:1px solid currentColor;color:inherit;border-radius:6px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+</style>
+<header class="top">
+  <div class="row">
+    <div><small>M-NCPPC Department of Parks and Recreation · Financial Management Division</small><b>Getting Started with the Budget Planning and Tracking Tool</b></div>
+    <div class="prog"><span id="progtxt">0% complete</span><div class="bar"><i id="progbar"></i></div></div>
+  </div>
+</header>
+<div class="pv" id="pv" hidden>
+  <div class="row"><span><strong>Review mode.</strong> Progress is saved in this browser only.</span>
+  <button id="unlock" type="button">Unlock all screens</button><button id="reset" type="button">Reset progress</button></div>
+</div>
+
+<style>
+.shell{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);max-width:1320px;margin:0 auto;min-height:calc(100% - 80px)}
+nav.menu{border-right:1px solid var(--line);padding:20px 16px;background:var(--panel)}
+nav.menu summary{display:none}
+.mod{margin-bottom:14px}
+.mod h4{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--mute)}
+.mod button{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:7px 8px;color:var(--ink);cursor:pointer;font-size:15px;line-height:1.35;min-height:40px}
+.mod button:hover:not(:disabled){background:var(--tealbg)}
+.mod button[aria-current=step]{background:var(--teal);color:#fff}
+.mod button:disabled{color:var(--mute);opacity:.55;cursor:not-allowed}
+.mod button .ck{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);margin-top:1px;display:grid;place-items:center;font-size:11px;background:#fff}
+.mod button.done .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+main{padding:clamp(20px,3.5vw,44px) max(16px,3.5vw) 140px;max-width:920px;width:100%}
+main:focus{outline:none}
+.crumb{font-size:14px;color:var(--teal);font-weight:600;margin-bottom:6px}
+main h1{font-size:clamp(28px,4vw,42px);color:var(--navy)}
+main h2{font-size:24px;margin-top:1.4em;color:var(--navy)}
+main h3{font-size:19px;margin-top:1.2em}
+.lead{font-size:18px;color:var(--mute);max-width:65ch}
+.body{max-width:70ch}
+.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:10px 20px;min-height:44px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.gate{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.shell{grid-template-columns:minmax(0,1fr)}nav.menu{border-right:0;border-bottom:1px solid var(--line);padding:6px 16px}nav.menu summary{display:block;cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}}
+</style>
+<div class="shell">
+  <nav class="menu" aria-label="Course menu"><details id="menudet" open><summary>Course menu</summary><div id="menu"></div></details></nav>
+  <main id="main" tabindex="-1"><p>Loading course…</p></main>
+</div>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card b{display:block;margin-bottom:4px;color:var(--teal)}
+.card p{margin:0;font-size:15px}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.note{background:var(--tealbg);border-left:4px solid var(--teal);border-radius:6px;padding:14px 16px;margin:18px 0}
+.note.w{background:var(--warnbg);border-color:var(--warn)}
+.steps{list-style:none;padding:0;margin:18px 0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;font-weight:600}
+.tag.g{background:var(--okbg);color:var(--ok)}.tag.y{background:var(--warnbg);color:var(--warn)}.tag.r{background:var(--badbg);color:var(--bad)}
+.sample{font-size:13px;color:var(--mute);margin-top:6px}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:18px 0}
+.terms details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:0 14px}
+.terms summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.terms details p{font-size:15px}
+.terms details p i{color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero svg{width:100%;height:auto}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}}
+.big{display:flex;flex-wrap:wrap;gap:24px;margin:16px 0}
+.big div{font-size:14px;color:var(--mute)}
+.big strong{display:block;font-size:32px;color:var(--teal);font-family:"Source Serif 4",Georgia,serif;line-height:1.1}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:18px 0}
+.flow div{flex:1 1 130px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.flow div b{display:block;color:var(--navy);font-size:15px}
+.flow div.on{background:var(--tealbg);border-color:var(--teal)}
+</style>
+
+<style>
+fieldset.q{border:1px solid var(--line);border-radius:10px;padding:14px 16px 6px;margin:0 0 16px;background:#fff}
+fieldset.q legend{font-weight:600;padding:0 6px;max-width:100%}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;cursor:pointer;margin-bottom:4px;border:1px solid transparent}
+.opt:hover{background:var(--panel)}
+.opt input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--teal)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.fb{border-radius:8px;padding:10px 12px;margin:6px 0 12px;font-size:15px}
+.fb.good{background:var(--okbg);border-left:4px solid var(--ok)}
+.fb.bad{background:var(--badbg);border-left:4px solid var(--bad)}
+.fb.mid{background:var(--warnbg);border-left:4px solid var(--warn)}
+.fb ul{margin:6px 0;padding-left:20px}
+.res{font-weight:600;margin-top:12px}
+.scn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin:16px 0}
+.scn .who{font-size:14px;color:var(--teal);font-weight:600}
+.choices{display:grid;gap:10px;margin:14px 0}
+.choices button{text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;min-height:44px;color:var(--ink);cursor:pointer;line-height:1.45}
+.choices button:hover{border-color:var(--teal)}
+.choices button.best{border-color:var(--ok);background:var(--okbg)}
+.choices button.part{border-color:var(--warn);background:var(--warnbg)}
+.choices button.no{border-color:var(--bad);background:var(--badbg)}
+</style>
+
+<style>
+.xl{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:18px 0;background:#fff}
+.xl .tb{background:#1f6e43;color:#fff;font-size:13px;padding:6px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px}
+.xl .fx{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 10px;font-size:13px;color:var(--mute);background:var(--panel);min-height:28px}
+.xl .fx code{color:var(--ink)}
+.xl .grid{overflow-x:auto}
+.xl table{font-size:13px;min-width:560px}
+.xl th,.xl td{padding:5px 8px;white-space:nowrap}
+.xl th.rh{width:34px;text-align:center;color:var(--mute);font-weight:500}
+.xl td.cell{cursor:pointer}
+.xl td.cell:hover{outline:2px solid var(--teal);outline-offset:-2px}
+.xl td.sel{outline:2px solid #1f6e43;outline-offset:-2px;background:var(--okbg)}
+.xl td.in{background:#e7f1fb}
+.xl td.fm{background:#eef0f2;color:#3c4650}
+.xl td.hl{background:#fff3c4}
+.xl .tabs{display:flex;gap:2px;overflow-x:auto;background:var(--panel);border-top:1px solid var(--line);padding:4px 6px 0}
+.xl .tabs button{flex:none;border:1px solid var(--line);border-bottom:0;background:#fff;color:var(--ink);padding:8px 12px;border-radius:6px 6px 0 0;cursor:pointer;font-size:14px;min-height:40px}
+.xl .tabs button.on{background:#1f6e43;color:#fff;border-color:#1f6e43}
+.xl .tabs button.seen:not(.on){box-shadow:inset 0 -3px 0 var(--teal)}
+.task{background:var(--tealbg);border:1px solid var(--teal);border-radius:10px;padding:14px 16px;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-start}
+.task .n{flex:none;background:var(--teal);color:#fff;border-radius:6px;padding:2px 9px;font-weight:700;font-size:14px}
+.task p{margin:0;flex:1 1 240px}
+.tabinfo{padding:16px;min-height:150px}
+.tabinfo h3{margin-top:0}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.pick button{background:#fff;border:2px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;color:var(--ink)}
+.pick button:hover{border-color:var(--teal)}
+.pick button.on{border-color:var(--teal);background:var(--tealbg)}
+.pick button.good{border-color:var(--ok);background:var(--okbg)}
+.pick button.bad{border-color:var(--bad);background:var(--badbg)}
+.inrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.inrow input,.inrow select,.pe input,.pe select,.sel3 select{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:#fff;color:var(--ink);min-height:44px}
+.pe input{width:88px;text-align:right;padding:6px;min-height:38px}
+.pe input.amt{width:100px}
+.pe input[readonly]{background:var(--panel);color:var(--mute)}
+.pe select{min-height:38px;padding:6px}
+.pe td{padding:4px}
+.pe td.bad{background:var(--badbg)}
+.pe td.good{background:var(--okbg)}
+.prompt{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:8px 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:18px;height:14px;border:1px solid var(--line);border-radius:3px;display:inline-block}
+.sortrow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sortrow .pick{margin:0}
+.sortrow .pick button{padding:8px 10px;font-size:14px;min-height:40px}
+.counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.counters div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.counters span{display:block;font-size:13px;color:var(--mute)}
+.counters strong{font-size:24px;font-family:"Source Serif 4",Georgia,serif;color:var(--navy);font-variant-numeric:tabular-nums}
+.counters div.chg{border-color:var(--teal);background:var(--tealbg)}
+.sentence{background:#fff;border:2px dashed var(--teal);border-radius:10px;padding:14px;margin:12px 0;min-height:60px}
+.sel3{display:grid;gap:12px;margin:12px 0}
+.sel3 label{display:grid;gap:4px;font-weight:600}
+</style>
+
+<style>
+.banner{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 18px}
+.tasks{background:#fff;border:2px solid var(--teal);border-radius:12px;padding:14px 16px;margin:18px 0}
+.tasks h3{margin:0 0 8px;color:var(--navy)}
+.tasks ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.tasks li{counter-increment:t;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:10px 8px;border-radius:8px;border-bottom:1px solid var(--line)}
+.tasks li p{margin:0}
+.tasks li .st{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--mute)}
+.tasks li .st::before{content:counter(t)}
+.tasks li.cur{background:var(--tealbg)}
+.tasks li.cur .st{border-color:var(--teal);color:var(--teal)}
+.tasks li.done .st{background:var(--ok);border-color:var(--ok);color:#fff}
+.tasks li.done .st::before{content:"✓"}
+.tasks li.done p{color:var(--mute)}
+.tasks li.miss .st{background:var(--bad);border-color:var(--bad);color:#fff}
+.tasks li.miss .st::before{content:"!"}
+.clip{background:#fff3c4;border-bottom:1px solid var(--line);padding:10px 12px;font-size:14px}
+.clip .pick{margin:8px 0 0}
+.pe input.ds,input.ds{width:220px;text-align:left;padding:6px 8px;border:1px solid var(--line);border-radius:6px;min-height:38px;background:#fff;color:var(--ink)}
+.del{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--bad);font-size:18px}
+.linkbtn{background:none;border:0;color:var(--teal);text-decoration:underline;cursor:pointer;font-size:13px;padding:0}
+.wb .xlhead{}
+.cert{border:3px double var(--teal);border-radius:14px;padding:clamp(20px,4vw,40px);text-align:center;margin:20px 0;background:var(--tealbg)}
+.cert h2{margin-top:0;font-size:30px}
+.qr{columns:2 280px;column-gap:28px}
+.qr div{break-inside:avoid;margin-bottom:14px}
+.qr b{color:var(--teal)}
+</style>
+
+<style>
+.bud{position:fixed;right:max(12px,2vw);bottom:max(12px,2vw);z-index:50;display:flex;align-items:flex-end;gap:8px;max-width:min(380px,calc(100vw - 24px))}
+.bud .av{flex:none;width:88px;height:104px;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.bud .av svg{width:100%;height:100%}
+.bubble{position:relative;background:#fff;border:2px solid #52ad3f;border-radius:14px;padding:12px 38px 12px 14px;box-shadow:0 8px 24px rgba(19,41,75,.18);font-size:15px;line-height:1.45;order:-1;animation:pop .25s ease-out}
+.bubble::after{content:"";position:absolute;right:-9px;bottom:22px;width:14px;height:14px;background:#fff;border-right:2px solid #52ad3f;border-bottom:2px solid #52ad3f;transform:rotate(-45deg)}
+.bubble b{display:block;color:#2f8a33;font-size:13px;margin-bottom:2px}
+.bubble p{margin:0}
+.bubble .x{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;background:none;font-size:20px;color:var(--mute);cursor:pointer;border-radius:6px}
+.bubble[hidden]{display:none}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes hop{0%,100%{transform:none}40%{transform:translateY(-10px)}}
+.bud .av.hop{animation:hop .5s ease-out 2}
+@media(max-width:600px){.bud .av{width:64px;height:76px}.bubble{font-size:14px}}
+</style>
+<div class="bud" id="bud">
+  <div class="bubble" id="bubble" role="status" aria-live="polite"><b>Fun says</b><p id="budtxt"></p><button class="x" id="budx" type="button" aria-label="Hide Fun's tip">×</button></div>
+  <button class="av" id="budav" type="button" aria-label="Show Fun's tip"></button>
+</div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const money=n=>(n<0?'−':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
+const num=v=>{const n=Number(String(v).replace(/[$,\s]/g,'').replace('−','-'));return isFinite(n)?n:0};
+const MONTHS=['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'];
+const CATS=['Personnel Services','Supplies and Materials','Other Services and Charges','Capital Outlay'];
+
+/* ---------- Fun the guide ---------- */
+function budSVG(m){
+ const N='#13294b',px=m==='think'?-3:2,py=m==='think'?1:-2;
+ const brows=m==='cheer'?'<path d="M33 8 Q42 2 51 8" stroke="#13294b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M58 5 Q67 -1 76 5" stroke="#13294b" stroke-width="4" fill="none" stroke-linecap="round"/>':m==='think'?'<path d="M34 12 Q42 8 51 13" stroke="#13294b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M58 7 Q67 9 75 11" stroke="#13294b" stroke-width="4" fill="none" stroke-linecap="round"/>':'<path d="M34 10 Q42 4 51 10" stroke="#13294b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M58 7 Q67 1 75 8" stroke="#13294b" stroke-width="4" fill="none" stroke-linecap="round"/>';
+ const mouth=m==='cheer'?'<path d="M38 48 Q50 64 64 47 Q51 53 38 48Z" fill="#13294b"/>':m==='think'?'<path d="M42 53 Q50 50 58 53" stroke="#13294b" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M37 47 Q49 59 63 49" stroke="#13294b" stroke-width="3" fill="none" stroke-linecap="round"/>';
+ return `<svg viewBox="0 0 112 132" aria-hidden="true">
+ <ellipse cx="54" cy="126" rx="34" ry="5" fill="#000" opacity=".12"/>
+ <rect x="39" y="88" width="7" height="30" rx="3.5" fill="#fff" stroke="${N}" stroke-width="2"/><rect x="58" y="88" width="7" height="30" rx="3.5" fill="#fff" stroke="${N}" stroke-width="2"/>
+ <path d="M28 123 Q28 113 41 113 Q51 113 51 123 Z" fill="#fff" stroke="${N}" stroke-width="2.2" stroke-linejoin="round"/><path d="M54 123 Q54 113 65 113 Q77 113 77 123 Z" fill="#fff" stroke="${N}" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M24 50 Q6 58 15 76" stroke="${N}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M24 50 Q6 58 15 76" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <circle cx="16" cy="78" r="7.5" fill="#fff" stroke="${N}" stroke-width="2.2"/>
+ <path d="M21 28 L30 21 L30 92 L21 97 Z" fill="#2f8a33" stroke="${N}" stroke-width="2.5" stroke-linejoin="round"/>
+ <rect x="30" y="21" width="52" height="71" rx="2" fill="#52ad3f" stroke="${N}" stroke-width="2.5"/>
+ <path d="M36 88 L49 66 L60 77 L76 56 L76 68 L61 88 Z" fill="#fff"/>
+ <ellipse cx="44" cy="27" rx="11.5" ry="13.5" fill="#fff" stroke="${N}" stroke-width="2.5"/><ellipse cx="67" cy="24" rx="11.5" ry="13.5" fill="#fff" stroke="${N}" stroke-width="2.5"/>
+ <circle cx="${46+px}" cy="${27+py}" r="5.6" fill="${N}"/><circle cx="${69+px}" cy="${24+py}" r="5.6" fill="${N}"/>
+ <circle cx="${47.5+px}" cy="${25+py}" r="1.7" fill="#fff"/><circle cx="${70.5+px}" cy="${22+py}" r="1.7" fill="#fff"/>
+ ${brows}${mouth}
+ <path d="M82 54 Q92 58 93 66" stroke="${N}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M82 54 Q92 58 93 66" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <g transform="rotate(9 97 52)"><rect x="86" y="36" width="23" height="31" rx="2" fill="#fff" stroke="${N}" stroke-width="2.2"/><rect x="92" y="32" width="11" height="7" rx="2" fill="${N}"/><path d="M90 46 H105 M90 52 H105 M90 58 H101" stroke="#c9d3da" stroke-width="1.6"/></g>
+ <circle cx="93" cy="64" r="7.5" fill="#fff" stroke="${N}" stroke-width="2.2"/>
+ </svg>`}
+let budOpen=true,budAt=0;
+addEventListener('scroll',()=>{if(budOpen&&Date.now()-budAt>2500){$('bubble').hidden=true;budOpen=false}},{passive:true});
+function budSay(t,m){budAt=Date.now();$('budtxt').innerHTML=t;$('budav').innerHTML=budSVG(m||'happy');$('bubble').hidden=false;budOpen=true;const a=$('budav');a.classList.remove('hop');void a.offsetWidth;if(m==='cheer')a.classList.add('hop')}
+$('budx').onclick=()=>{$('bubble').hidden=true;budOpen=false};
+$('budav').onclick=()=>{if($('bubble').hidden){$('bubble').hidden=false;budOpen=true;budAt=Date.now()}else{$('bubble').hidden=true;budOpen=false}};
+$('budav').innerHTML=budSVG('happy');
+
+/* ---------- fiscal year (automatic) ----------
+   The course works out the current fiscal year from today's date (July 1 to June 30).
+   To lock it to one year, set FY_OVERRIDE to the year the fiscal year ends in, e.g. 2028 for FY28. */
+const FY_OVERRIDE=null;
+const _now=new Date();
+const Y2=FY_OVERRIDE||(_now.getMonth()>=6?_now.getFullYear()+1:_now.getFullYear()), Y1=Y2-1;
+const FY='FY'+String(Y2).slice(-2), YS=String(Y1).slice(-2);
+
+/* ---------- practice data ---------- */
+const BTA=[
+ {c:'Personnel Services',b:842000,a:268400,e:0},
+ {c:'Supplies and Materials',b:96500,a:31200,e:8900},
+ {c:'Other Services and Charges',b:312100,a:74600,e:61300},
+ {c:'Capital Outlay',b:34000,a:0,e:27500}
+];
+const PAYS=[2,2,2,3,2,2,2,2,2,3,2,2];
+const PS_CAREER=9500, PS_SEAS=4800, SEAS_M=[0,1,11];
+const psMonth=mi=>PAYS[mi]*PS_CAREER+(SEAS_M.includes(mi)?PAYS[mi]*PS_SEAS:0);
+const MP={
+ 'Personnel Services':MONTHS.map((m,i)=>psMonth(i)),
+ 'Supplies and Materials':[1500,2000,3200,1500,1200,2600,1000,1000,2800,1500,1500,2600],
+ 'Other Services and Charges':[6000,6000,6500,24000,6000,6000,6000,6000,6000,6000,6000,6000],
+ 'Capital Outlay':[0,0,0,0,27500,0,0,0,0,0,0,0]
+};
+const MPT=MONTHS.map((m,i)=>CATS.reduce((a,c)=>a+MP[c][i],0));
+const MP_PEAK=MPT.indexOf(Math.max(...MPT));
+const MP_Q1=MPT[0]+MPT[1]+MPT[2];
+
+/* ---------- course outline ---------- */
+const MODS=['Welcome','Module 1: Budget basics','Module 2: Why we plan spending','Module 3: Tour the tool','Module 4: Load your budget (Budget Reference tab)','Module 5: Plan your spending (Planned Entry Table)','Module 6: See the year (Monthly Plan tab)','Module 7: Monitor and explain (Summary tab)','Module 8: Practice lab','Module 9: Real-world scenarios','Final assessment','Wrap-up'];
+
+const S=[
+/* ---------- Welcome ---------- */
+{id:'w1',m:0,t:'Welcome to the course',type:'content',top:'<img class="banner" src="banner.jpg" alt="Fun, the course mascot, holding a clipboard beside a park and city skyline">',bud:'Hi, I\'m Fun! I\'ll pop up during the course with tips and hints. If I\'m in your way, close my bubble. Click me anytime to bring me back.',html:`
+<div class="hero"><div>
+<p class="lead">This course teaches you how to use the Budget Planning and Tracking Tool, the Spend Plan workbook. You'll learn to plan when your division will spend its budget and to track how actual spending compares with that plan.</p>
+<p class="body"><strong>No budget experience needed.</strong> Module 1 starts with the basics, and every exercise walks you through one step at a time.</p>
+<div class="big"><div><strong>9</strong>modules</div><div><strong>11</strong>guided exercises</div><div><strong>1</strong>live practice lab</div><div><strong>90</strong>minutes, about</div></div>
+</div>
+<svg viewBox="0 0 320 220" role="img" aria-label="Illustration of a spend plan chart comparing planned and actual spending by month">
+<rect x="6" y="6" width="308" height="208" rx="12" fill="#f5f8fa" stroke="#d5dee3"/>
+<rect x="6" y="6" width="308" height="30" rx="12" fill="#1f6e43"/><rect x="6" y="24" width="308" height="12" fill="#1f6e43"/>
+<circle cx="24" cy="21" r="4" fill="#fff" opacity=".7"/><circle cx="38" cy="21" r="4" fill="#fff" opacity=".7"/>
+<text x="56" y="25" fill="#fff" font-size="11" font-family="Inter,sans-serif">${FY} Spend Plan</text>
+<g font-family="Inter,sans-serif" font-size="10" fill="#4b5a68">${MONTHS.slice(0,6).map((m,i)=>`<text x="${44+i*44}" y="200" text-anchor="middle">${m}</text>`).join('')}</g>
+${[60,72,80,96,70,88].map((h,i)=>`<rect x="${30+i*44}" y="${186-h}" width="13" height="${h}" rx="2" fill="#13294b" opacity=".85"/>`).join('')}
+${[56,75,78,110,0,0].map((h,i)=>h?`<rect x="${45+i*44}" y="${186-h}" width="13" height="${h}" rx="2" fill="#2aa6ac"/>`:'').join('')}
+<line x1="22" y1="186" x2="298" y2="186" stroke="#d5dee3"/>
+<rect x="196" y="50" width="104" height="44" rx="6" fill="#fff" stroke="#d5dee3"/>
+<rect x="206" y="60" width="10" height="10" rx="2" fill="#13294b"/><text x="222" y="69" font-size="10" fill="#14202e" font-family="Inter,sans-serif">Planned</text>
+<rect x="206" y="76" width="10" height="10" rx="2" fill="#2aa6ac"/><text x="222" y="85" font-size="10" fill="#14202e" font-family="Inter,sans-serif">Actual</text>
+</svg></div>
+<h2>By the end of this course you will be able to</h2>
+<ul class="body">
+<li>Explain budget basics: funds, expense categories, encumbrances, actuals, and available balance.</li>
+<li>Explain why a monthly spend plan matters for your division and for the Department.</li>
+<li>Use every core tab of the workbook: Instructions, Budget Reference, Planned Entry Table, Monthly Plan, and Summary.</li>
+<li>Load and reconcile the Budget to Actual (BTA) report.</li>
+<li>Plan spending by month, including Personnel Services and timing changes.</li>
+<li>Calculate variances, flag lines that need attention, and write clear explanations.</li>
+<li>Complete a full monthly update on your own in a live practice workbook.</li>
+<li>Apply the tool to common situations in ITS, MSD, and PACE.</li>
+</ul>
+<h2>How this course works</h2>
+<ol class="steps">
+<li><div><b>Learn</b>Short lessons explain each idea in plain language, with examples.</div></li>
+<li><div><b>Practice</b>Guided exercises in a practice workbook walk you through each task. Fun gives hints, and "Show me how" is always there if you get stuck.</div></li>
+<li><div><b>Check</b>Knowledge checks after each module are not scored. Use them to confirm what you learned.</div></li>
+<li><div><b>Put it together</b>Do a complete monthly update in a live practice workbook where every tab is connected.</div></li>
+<li><div><b>Apply and pass</b>Work through realistic scenarios, then pass the final assessment, with knowledge questions and hands-on data entry, at 80% or higher.</div></li>
+</ol>
+<div class="note">All dollar amounts, accounting units, dates, and vendor details in this course are practice data. Use your division's own workbook and BTA report for real work.</div>`},
+
+/* ---------- Module 1: Budget basics ---------- */
+{id:'b1',m:1,t:'What a budget is',type:'content',bud:'Think of the budget like a household budget: a set amount of money for the year, split into buckets for different kinds of costs.',html:`
+<p class="lead">A budget is a plan that says how much money an organization may spend, on what, during a set period of time.</p>
+<div class="body">
+<p>At home, you might set aside $500 a month for groceries and $150 for utilities. You can't spend the grocery money on a vacation without changing the plan. A public agency works the same way, with more rules and much larger amounts.</p>
+<p>Each year, the Department's operating budget is developed, reviewed, and approved before the fiscal year begins. Once approved, it becomes the <strong>adopted budget</strong>: the legal limit on what each division can spend, in each fund and category, for the year.</p>
+</div>
+<h2>The fiscal year</h2>
+<p class="body">M-NCPPC's fiscal year (FY) does not match the calendar year. It runs from <strong>July 1 to June 30</strong> and is named for the year it ends in.</p>
+<p class="body">For example, the current fiscal year is ${FY}:</p>
+<div class="flow"><div class="on"><b>${FY} starts</b>July 1, ${Y1}</div><div><b>Mid-year</b>December 31, ${Y1}</div><div class="on"><b>${FY} ends</b>June 30, ${Y2}</div></div>
+<div class="note"><strong>Why this matters.</strong> In the workbook, the months always run July through June. July is month 1, and June is month 12. Money that isn't spent or committed by June 30 generally does not roll over to the next year.</div>
+<h2>Operating budget versus capital budget</h2>
+<div class="cards">
+<div class="card"><b>Operating budget</b><p>Day-to-day costs of running programs and services: staff, supplies, contracts, utilities. This course is about the operating budget.</p></div>
+<div class="card"><b>Capital budget</b><p>Long-term projects such as building a new facility or renovating a park. It is planned and tracked separately.</p></div>
+</div>`},
+
+{id:'b2',m:1,t:'Where the money lives',type:'content',bud:'Fund, accounting unit, and category work like an address. Together they tell you exactly which "bucket" a dollar belongs to.',html:`
+<p class="lead">Every dollar in the budget has an address made of three parts.</p>
+<div class="cards">
+<div class="card"><b>1. Fund</b><p>The large pool of money the budget comes from. Examples in the Department include the Park Fund and the Recreation Fund. Each fund has its own revenue sources and rules.</p></div>
+<div class="card"><b>2. Accounting unit (AU)</b><p>The code for a cost center, such as a section or program in your division. It works like a sub-account. Your division may have several AUs.</p></div>
+<div class="card"><b>3. Expense category</b><p>The kind of cost. The workbook groups spending into four main categories.</p></div>
+</div>
+<h2>The four expense categories</h2>
+<div class="cards">
+<div class="card"><b>Personnel Services</b><p>The cost of people.</p><ul><li>Career staff salaries</li><li>Seasonal and part-time wages</li><li>Overtime</li><li>Benefits</li></ul></div>
+<div class="card"><b>Supplies and Materials</b><p>Things you buy and use up.</p><ul><li>Office and program supplies</li><li>Uniforms</li><li>Small tools and parts</li><li>Craft and camp materials</li></ul></div>
+<div class="card"><b>Other Services and Charges</b><p>Services and outside costs.</p><ul><li>Contracts and consultants</li><li>Software subscriptions and maintenance</li><li>Equipment rentals and repairs</li><li>Training and travel</li></ul></div>
+<div class="card"><b>Capital Outlay</b><p>Equipment that lasts.</p><ul><li>Vehicles</li><li>Large equipment, such as mowers</li><li>Items above the capitalization threshold</li></ul></div>
+</div>
+<div class="note"><strong>Not sure which category?</strong> Ask: is it a person, a thing we use up, a service, or a lasting piece of equipment? When it's still unclear, ask your Budget Analyst.</div>`},
+
+{id:'b3',m:1,t:'Guided exercise: Sort the expenses',type:'sort',bud:'Read each expense and pick its category. Ask yourself: a person, a thing we use up, a service, or lasting equipment?'},
+
+{id:'b4',m:1,t:'Guided exercise: Follow a purchase',type:'life',bud:'Watch the four boxes as a purchase moves through its life. Before each step changes the numbers, predict what happens.'},
+
+{id:'b5',m:1,t:'Knowledge check',type:'check',q:[
+{t:`When does ${FY} begin?`,o:[`January 1, ${Y2}`,`July 1, ${Y1}`,`October 1, ${Y1}`,`July 1, ${Y2}`],a:1,fb:`The fiscal year runs July 1 through June 30 and is named for the year it ends in, so ${FY} begins July 1, ${Y1}.`},
+{t:'A one-year subscription to scheduling software belongs in which category?',o:['Personnel Services','Supplies and Materials','Other Services and Charges','Capital Outlay'],a:2,fb:'Software subscriptions and maintenance are services, so they go in Other Services and Charges.'},
+{t:'A purchase order is approved for $4,000. What happens to the budget?',o:['Actuals go up by $4,000','An encumbrance of $4,000 is created and available balance drops by $4,000','Nothing changes until the invoice is paid','The budget increases by $4,000'],a:1,fb:'An approved PO reserves (encumbers) the money, so it is no longer available, even though nothing has been paid yet.'},
+{t:'When an invoice is paid against a purchase order, what happens?',o:['The encumbrance goes down and actuals go up','Both the encumbrance and actuals go up','The available balance goes back up','The budget goes down'],a:0,fb:'Paying the invoice moves the money from "reserved" (encumbrance) to "spent" (actuals). Available balance stays the same.'}
+]},
+
+/* ---------- Module 2: Why plan ---------- */
+{id:'m1a',m:2,t:'What a spend plan is',type:'content',bud:'The budget answers "how much." The spend plan answers "when."',html:`
+<p class="lead">Your division's adopted budget tells you how much you can spend this fiscal year. A spend plan tells you <em>when</em> you expect to spend it.</p>
+<div class="body">
+<p>The Spend Plan breaks your annual budget into twelve monthly amounts, July through June, based on when purchases, contracts, and payroll will actually be charged.</p>
+<p>Each month, actual spending from the financial system is compared with your plan. That comparison shows whether your division is on track, spending faster than planned, or holding money that could be released or redirected.</p>
+</div>
+<h2>A simple example</h2>
+<p class="body">Your division has a $12,000 supplies budget. Without a plan, you might assume $1,000 a month. But your camp supply order of $5,000 always arrives in May. A plan that shows $5,000 in May means nobody panics when May spending is five times higher than other months.</p>
+<h2>Why it matters</h2>
+<div class="cards">
+<div class="card"><b>For your division</b><p>You see problems early, such as a contract that will run short in the spring, while there is still time to fix them.</p></div>
+<div class="card"><b>For FMD</b><p>Budget Analysts can forecast year-end results across the Department and spot money that may go unspent or run short.</p></div>
+<div class="card"><b>For leadership</b><p>Accurate plans support mid-year adjustments, budget reduction exercises, and requests for the next fiscal year.</p></div>
+</div>
+<div class="note"><strong>Key idea.</strong> A spend plan is not a request for more money. It is your best estimate of timing for the money you already have.</div>`},
+
+{id:'m1b',m:2,t:'Key terms',type:'content',bud:'Open each card. You don\'t need to memorize them now. You\'ll practice each one in the exercises.',html:`
+<p class="lead">Open each term. You will see these words throughout the tool and in conversations with your Budget Analyst.</p>
+<div class="terms">
+${[
+['Adopted budget','The amount approved for your division for the fiscal year, by fund and expense category.','Example: $96,500 for Supplies and Materials in the Park Fund.'],
+['Budget to Actual (BTA) report','A report from the financial system showing budget, actual spending, encumbrances, and available balance. It is the source of truth for the Budget Reference tab.','You run it once a month after month-end close.'],
+['Budget Reference tab','The tab where you paste the BTA report each month. It replaces manual expense entry.',''],
+['Planned Entry Table','The table where you enter what you expect to spend, line by line, and in which months.',''],
+['Planned Amount','The total you expect to spend for one line in the Planned Entry Table. The twelve monthly amounts must add up to it.','Example: an $18,000 renewal has a Planned Amount of $18,000.'],
+['Actuals','Expenses that have posted in the financial system, such as paid invoices and payroll.','Think: money that has left the account.'],
+['Encumbrance','Money set aside for an approved purchase order or contract that has not been paid yet.','Think: money that is promised but not yet paid.'],
+['Available balance','Budget minus actuals minus encumbrances. This is what you can still commit.','Example: $10,000 − $3,000 − $2,000 = $5,000.'],
+['Variance','The difference between what you planned to spend by a date and what you actually spent by that date.','Example: planned $8,000, spent $9,000, variance −$1,000 (over plan).'],
+['Spend rate','Actuals divided by budget. Compare it with the share of the year that has passed.','Example: 40% spent at the halfway point (50%) is a bit behind pace.'],
+['Year to date (YTD)','From July 1 through the end of the most recent closed month.',''],
+['Month-end close','The point each month when the financial system finalizes that month\'s transactions. Run reports after close.',''],
+['Carryover PO','A purchase order from a prior fiscal year that is still open and still holds an encumbrance.',''],
+['Lapse','Budget that is not spent or committed by June 30 and is not available in the next fiscal year.','']
+].map(([t,d,e])=>`<details><summary>${t}</summary><p>${d}${e?`<br><i>${e}</i>`:''}</p></details>`).join('')}
+</div>
+<div class="note w"><strong>Note for returning users.</strong> The Expense Entry Table from earlier versions is retired. You no longer type expenses by hand. Actuals now come straight from the BTA report in the Budget Reference tab.</div>`},
+
+{id:'m1c',m:2,t:'Knowledge check',type:'check',q:[
+{t:'What question does a spend plan answer?',o:['How much more money the division needs','When the division expects to spend its adopted budget','Which vendors the division should use','How many positions the division has'],a:1,fb:'A spend plan is about timing. It spreads the budget you already have across the months you expect to spend it.'},
+{t:'Which formula gives the available balance?',o:['Budget minus actuals','Budget minus encumbrances','Budget minus actuals minus encumbrances','Planned Amount minus actuals'],a:2,fb:'Encumbered money is already committed, so it reduces what you can still spend, just like actuals.'},
+{t:'In the current workbook, where do actual expenses come from?',o:['You type them into the Expense Entry Table','The BTA report pasted into the Budget Reference tab','Vendor invoices you scan into the workbook','Your Budget Analyst emails them each month'],a:1,fb:'The Expense Entry Table is retired. The BTA report is now the single source for actuals and encumbrances.'}
+]},
+
+/* ---------- Module 3: Tour ---------- */
+{id:'m2a',m:3,t:'Tour the workbook',type:'tour',bud:'Click each tab at the bottom of the practice workbook, just like the sheet tabs in Excel.',html:`
+<p class="lead">The workbook has five core tabs you will use every month. Click each tab in the practice workbook below to see what it does.</p>`},
+
+{id:'m2i',m:3,t:'Guided exercise: Read the Instructions tab',type:'check',bud:'The color legend is the most useful thing on this tab. It tells you which cells you\'re allowed to type in.',pre:`
+<p class="lead">Before you change anything, read the Instructions tab. It tells you the version you have, when updates are due, and which cells are safe to edit.</p>
+<div class="xl"><div class="tb"><span>${FY}_Spend_Plan_PRACTICE.xlsx · Instructions</span><span>Practice workbook</span></div>
+<div class="tabinfo">
+<h3>${FY} Spend Plan Workbook · Version 3 (practice)</h3>
+<p><strong>Monthly update due:</strong> 10th business day after month-end close<br><strong>Questions:</strong> your division's Budget Analyst, Financial Management Division</p>
+<p><strong>Cell color legend</strong></p>
+<div class="legend"><span><i style="background:#e7f1fb"></i>Blue: enter or paste data here</span><span><i style="background:#eef0f2"></i>Gray: formula, do not edit</span><span><i style="background:#fff3c4"></i>Yellow: needs your review</span></div>
+<p><strong>Save as:</strong> ${FY}_SpendPlan_[Division]_[MMYY].xlsx in your division's N Drive folder</p>
+</div></div>
+<p class="sample">Practice version of the Instructions tab. Due dates and file names in your workbook may differ.</p>`,q:[
+{t:'You see a gray cell with a number that looks wrong. What should you do?',o:['Type the correct number over it','Leave the formula alone and check the source data or ask your Budget Analyst','Delete the cell','Change the cell color to blue'],a:1,fb:'Gray cells hold formulas. Typing over one breaks the calculation for the rest of the year. Fix the data that feeds it instead.'},
+{t:'Which cells are you expected to type or paste into?',o:['Gray cells','Blue cells','Any cell','Only cells in row 1'],a:1,fb:'Blue cells are inputs. Everything else calculates from them.'},
+{t:'October closes on October 31. Using this practice workbook\'s rule, when is your October update due?',o:['October 31','By the 10th business day after October closes','By the end of the fiscal year','Whenever you have time'],a:1,fb:'Updates are due a set number of business days after month-end close, so FMD can roll up every division on time.'},
+{t:`What is the correct file name for the Management Services Division's November ${Y1} update in this practice workbook?`,o:['SpendPlan final.xlsx',`${FY}_SpendPlan_MSD_11${YS}.xlsx`,'MSD November.xlsx',`${FY}_SpendPlan_MSD_${Y1}-11-30.xlsx`],a:1,fb:'Following the naming rule exactly lets everyone find the latest version on the N Drive.'}
+]},
+
+{id:'m2b',m:3,t:'Your monthly rhythm',type:'content',bud:'Same six steps every month. After two or three months it becomes routine.',html:`
+<p class="lead">Using the tool is a short routine you repeat every month after the financial system closes the prior month.</p>
+<ol class="steps">
+<li><div><b>Run the BTA report</b>Pull the Budget to Actual report for your fund and accounting units as of the last day of the prior month.</div></li>
+<li><div><b>Load it into Budget Reference</b>Paste values only, update the as-of date, and confirm the control total matches the report.</div></li>
+<li><div><b>Update the Planned Entry Table</b>Add new purchases, adjust timing for delays, and correct Planned Amounts when quotes or contracts change.</div></li>
+<li><div><b>Look over the Monthly Plan</b>Make sure the shape of the year makes sense, with no missing or doubled months.</div></li>
+<li><div><b>Review the Summary and explain variances</b>Check available balance, spend rate, and every line flagged yellow or red. Write a short, specific reason for each flag.</div></li>
+<li><div><b>Save and submit</b>Save the workbook to your division's N Drive folder using the naming convention in the FMD Budget Process SOP, then notify your Budget Analyst by the monthly deadline.</div></li>
+</ol>
+<div class="note"><strong>Tip.</strong> Block 30 minutes on your calendar a few business days after month-end. Small monthly updates take far less time than a large catch-up in the spring.</div>`},
+
+{id:'m2c',m:3,t:'Knowledge check',type:'check',q:[
+{t:'Which tab do you use to record when you expect to spend money?',o:['Budget Reference','Planned Entry Table','Summary','Instructions'],a:1,fb:'The Planned Entry Table is where you enter each planned purchase and spread it across months.'},
+{t:'What is the first step in the monthly routine?',o:['Write variance explanations','Update the Planned Entry Table','Run the BTA report as of the end of the prior month','Email your Budget Analyst'],a:2,fb:'Everything else depends on current actuals, so you start by pulling a fresh BTA report.'},
+{t:'Which tab do you never type into because it only calculates?',o:['Budget Reference','Planned Entry Table','Monthly Plan','None of them'],a:2,fb:'The Monthly Plan totals the Planned Entry Table automatically.'}
+]},
+
+/* ---------- Module 4: Budget Reference ---------- */
+{id:'m3a',m:4,t:'Before you load',type:'content',bud:'Write down the report total before you paste. You\'ll need it to check your work.',html:`
+<p class="lead">The Budget Reference tab is only as good as the report you paste into it. A few checks before you paste save a lot of rework.</p>
+<h2>Check the report first</h2>
+<ul class="body">
+<li><strong>Right period.</strong> Run the report as of the last day of the prior month, after month-end close.</li>
+<li><strong>Right scope.</strong> Confirm the fund (for example, Park Fund or Recreation Fund) and every accounting unit your division owns.</li>
+<li><strong>Right columns.</strong> Budget, actuals, encumbrance, and available balance must be present in the order the tab expects.</li>
+<li><strong>Write down the report total.</strong> You will compare it with the tab after you paste.</li>
+</ul>
+<h2>Paste values, not formats</h2>
+<p class="body">Always use <strong>Paste Values</strong> (Home, Paste, Paste Values). A regular paste can bring in source formatting, merged cells, or links that break the formulas in the rest of the workbook.</p>
+<h2>What "reconcile" means</h2>
+<p class="body">To reconcile is to prove two numbers that should match really do match. Here, the control total at the bottom of the tab must equal the total on the BTA report. If they match, you know nothing was dropped or doubled.</p>
+<div class="note w"><strong>Do not type over formulas.</strong> Gray cells in the Budget Reference tab calculate automatically. If a number looks wrong, fix the source data, not the formula.</div>`},
+
+{id:'m3b',m:4,t:'Guided exercise: Load the BTA report',type:'sim1',bud:'Read each task in the teal box. If you click the wrong thing, I\'ll tell you why.'},
+
+{id:'m3x',m:4,t:'Guided exercise: Find the missing row',type:'simfix',bud:'When totals don\'t match, compare the report and the tab line by line. The difference is usually one whole row.'},
+
+{id:'m3c',m:4,t:'Knowledge check',type:'check',q:[
+{t:'Which paste option should you use when loading the BTA report?',o:['Paste (Ctrl+V)','Paste Values','Paste Link','Paste as Picture'],a:1,fb:'Paste Values brings in only the numbers and text, so the workbook\'s formats and formulas stay intact.'},
+{t:'After pasting, the tab total is $4,000 lower than the BTA report total. What is the most likely cause?',o:['The workbook formulas are wrong','A row or accounting unit was missed when copying','The fiscal year has changed','Encumbrances were paid'],a:1,fb:'A mismatch right after pasting almost always means a row, AU, or fund was left out of the copied range. Recopy and paste again.'},
+{t:'When should you run the BTA report?',o:['Any day of the month','After month-end close, as of the last day of the prior month','Only at year-end','Only when your Budget Analyst asks'],a:1,fb:'Running after close means the month\'s transactions are final.'}
+]},
+
+/* ---------- Module 5: Planned Entry Table ---------- */
+{id:'m4a',m:5,t:'Planning rules',type:'content',bud:'The golden rule: plan money in the month it will actually post, not the month you place the order.',html:`
+<p class="lead">Good plans follow a few simple rules about timing.</p>
+<div class="cards">
+<div class="card"><b>Plan when it posts</b><p>Enter money in the month the expense will hit the financial system, usually when the invoice is paid, not when you place the order.</p></div>
+<div class="card"><b>One line per purchase</b><p>Give each contract, renewal, or recurring purchase its own line with a clear description, so changes are easy to find.</p></div>
+<div class="card"><b>Months must add up</b><p>The twelve monthly amounts on a line must equal its Planned Amount. The row check turns red if they do not.</p></div>
+<div class="card"><b>Match the category</b><p>Choose the expense category that matches the budget line, such as Supplies and Materials or Other Services and Charges.</p></div>
+</div>
+<h2>Common timing patterns</h2>
+<div class="scroll"><table>
+<thead><tr><th>Type of expense</th><th>How to spread it</th></tr></thead>
+<tbody>
+<tr><td>Annual software or maintenance renewal</td><td>Full amount in the renewal month</td></tr>
+<tr><td>Monthly service contract</td><td>Equal amounts each month of the contract term</td></tr>
+<tr><td>Quarterly supply orders</td><td>One amount in each order month</td></tr>
+<tr><td>Seasonal programs, such as summer camps</td><td>Concentrated in the program months</td></tr>
+<tr><td>Capital purchases</td><td>The month delivery and payment are expected</td></tr>
+</tbody></table></div>
+<h2>Writing good descriptions</h2>
+<div class="cards">
+<div class="card"><b>Weak</b><p>"Software"</p></div>
+<div class="card"><b>Strong</b><p>"Facility scheduling software annual maintenance, renews October"</p></div>
+</div>`},
+
+{id:'m4b',m:5,t:'Guided exercise: Enter planned spending',type:'sim2',bud:'Start with the category, then the Planned Amount, then the months. Watch the row check turn green when the months add up.'},
+
+{id:'m4p',m:5,t:'Personnel Services and pay dates',type:'content',bud:'Most months have two paydays. Two months have three. That third payday is why dividing by 12 doesn\'t work.',html:`
+<p class="lead">Personnel Services is usually the largest category, so planning it well matters most.</p>
+<div class="body">
+<p>Staff are paid every two weeks. That gives <strong>26 pay dates</strong> a year. Since most months are a little over four weeks long, most months have two pay dates, but <strong>two months each year have three</strong>. Those months cost about 50% more in payroll.</p>
+<p>Dividing the annual Personnel Services budget by 12 hides this, so those two months always look overspent and the others look underspent.</p>
+</div>
+<h2>How to plan Personnel Services</h2>
+<ol class="steps">
+<li><div><b>Count pay dates in each month</b>Use the payroll calendar for the fiscal year. Your Budget Analyst can confirm which months have three.</div></li>
+<li><div><b>Estimate cost per pay date</b>The total cost of one payroll for your career staff, including benefits.</div></li>
+<li><div><b>Multiply</b>Pay dates in the month × cost per pay date.</div></li>
+<li><div><b>Add seasonal staff only when they work</b>Summer staff are paid only in summer months, so add their cost only in those months.</div></li>
+</ol>
+<div class="note">If the Personnel Services monthly figures in your workbook show zero or look flat, check with your Budget Analyst before relying on the spend rate for that line.</div>`},
+
+{id:'m4s',m:5,t:'Guided exercise: Plan Personnel Services',type:'simps',bud:'July and August are done for you as examples. Use the same math for the other months. The pay-date row is your friend.'},
+
+{id:'m4m',m:5,t:'Guided exercise: Move a delayed payment',type:'simmove',bud:'The money is still needed, just later. Move it, don\'t delete it.'},
+
+{id:'m4c',m:5,t:'Knowledge check',type:'check',q:[
+{t:'A $9,000 annual license renews in March and is paid that month. How should you plan it?',o:['$750 in each month','$9,000 in March','$4,500 in March and $4,500 in April','$9,000 in July, at the start of the year'],a:1,fb:'An annual renewal paid in one month belongs entirely in that month.'},
+{t:'Why should Personnel Services not simply be divided by 12?',o:['Payroll is paid quarterly','Two months each year have three biweekly pay dates, and seasonal staff work only part of the year','Personnel Services is not part of the spend plan','The financial system posts payroll only in June'],a:1,fb:'Biweekly pay produces uneven months, and seasonal staffing adds more variation. Plan by pay dates and work periods.'},
+{t:'A line\'s monthly amounts total $5,200 but its Planned Amount is $5,000. What should you do?',o:['Leave it; the Summary will round it','Fix the monthly amounts or the Planned Amount so they match','Delete the line','Change the category'],a:1,fb:'The months must add up to the Planned Amount, or the row check fails and the Summary will be off.'}
+]},
+
+/* ---------- Module 6: Monthly Plan ---------- */
+{id:'mp1',m:6,t:'Reading the Monthly Plan',type:'content',bud:'The Monthly Plan is your bird\'s-eye view. Look for spikes, gaps, and categories that don\'t add up to the budget.',html:`
+<p class="lead">The Monthly Plan tab adds up every line of the Planned Entry Table by category and month. You never type here. You read it to check that the whole year makes sense.</p>
+<h2>Three things to look for</h2>
+<div class="cards">
+<div class="card"><b>Spikes</b><p>A month much higher than the rest. Is there a real reason, such as a renewal, a capital purchase, or a third pay date?</p></div>
+<div class="card"><b>Gaps</b><p>A category with nothing planned for months when you know spending happens. A line may be missing.</p></div>
+<div class="card"><b>Plan versus budget</b><p>The annual plan for each category should be close to its budget. A large gap means money may go unused or a line may be missing.</p></div>
+</div>
+<div class="note">If the plan for a category is much <strong>lower</strong> than its budget, that money may lapse at year-end. If it is <strong>higher</strong>, the category may run short. Either way, talk with your Budget Analyst early.</div>`},
+
+{id:'mp2',m:6,t:'Guided exercise: Review the Monthly Plan',type:'simmp',bud:'Use the Total row at the bottom for the first two questions. For the third, compare the plan total with the budget.'},
+
+/* ---------- Module 7: Summary ---------- */
+{id:'m5a',m:7,t:'Reading the Summary',type:'content',bud:'Three formulas do most of the work. Once you know them, the Summary tab reads like a report card.',html:`
+<p class="lead">The Summary tab brings your budget, plan, and actuals together. Three calculations do most of the work.</p>
+<div class="cards">
+<div class="card"><b>Available balance</b><p>Budget − Actuals − Encumbrances</p></div>
+<div class="card"><b>Variance to plan</b><p>Planned to date − Actual to date. A negative number means you spent more than planned.</p></div>
+<div class="card"><b>Spend rate</b><p>Actuals ÷ Budget, compared with the share of the year that has passed</p></div>
+</div>
+<h2>How far into the year are we?</h2>
+<div class="scroll"><table>
+<thead><tr><th>End of</th><th class="n">Months passed</th><th class="n">Share of year</th></tr></thead>
+<tbody><tr><td>September</td><td class="n">3</td><td class="n">25%</td></tr><tr><td>December</td><td class="n">6</td><td class="n">50%</td></tr><tr><td>March</td><td class="n">9</td><td class="n">75%</td></tr><tr><td>June</td><td class="n">12</td><td class="n">100%</td></tr></tbody></table></div>
+<h2>Status flags used in this course</h2>
+<div class="scroll"><table>
+<thead><tr><th>Flag</th><th>Variance, as a percent of planned to date</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td><span class="tag g">Green</span></td><td>Within 5%</td><td>No action needed</td></tr>
+<tr><td><span class="tag y">Yellow</span></td><td>More than 5%, up to 10%</td><td>Review timing and add a short note</td></tr>
+<tr><td><span class="tag r">Red</span></td><td>More than 10%</td><td>Explain the cause and your next step; talk with your Budget Analyst</td></tr>
+</tbody></table></div>
+<p class="sample">Thresholds shown are for practice. Use the thresholds set in your workbook.</p>
+<h2>Writing a good variance explanation</h2>
+<p class="body">A good explanation answers three questions in one or two sentences: <strong>what</strong> happened, <strong>why</strong>, and <strong>what happens next</strong>.</p>
+<div class="cards">
+<div class="card"><b>Weak</b><p>"Timing."</p></div>
+<div class="card"><b>Strong</b><p>"Fall field supply order arrived in September instead of October. Spending will be back on plan in November with no impact on the annual total."</p></div>
+</div>`},
+
+{id:'m5b',m:7,t:'Guided exercise: Monitor and flag',type:'sim3',bud:'For the flags, divide the difference by planned to date. Ignore the minus sign when comparing with the thresholds.'},
+
+{id:'m5e',m:7,t:'Guided exercise: Write a variance explanation',type:'simexp',bud:'Build the sentence one piece at a time: what happened, why, and what happens next.'},
+
+{id:'m5c',m:7,t:'Knowledge check',type:'check',q:[
+{t:'Budget is $50,000, actuals are $18,000, and encumbrances are $7,000. What is the available balance?',o:['$32,000','$25,000','$43,000','$11,000'],a:1,fb:'$50,000 − $18,000 − $7,000 = $25,000.'},
+{t:'It is the end of December (half of the year has passed). A line\'s spend rate is 78%. What does this suggest?',o:['Spending is right on pace','Spending is well ahead of the calendar and should be reviewed','The line is underspent','Nothing; spend rate is not useful'],a:1,fb:'78% spent at the 50% mark is well ahead of an even pace. It may be fine for a front-loaded contract, but it needs a look.'},
+{t:'Which is the strongest variance explanation?',o:['"Over budget."','"Timing difference."','"Annual vehicle parts contract was paid in October instead of January as planned. No change to the annual total; January plan moved to October."','"Will fix later."'],a:2,fb:'It states what happened, why, and the effect, so FMD can rely on it without a follow-up email.'}
+]},
+
+/* ---------- Module 8: Practice lab ---------- */
+{id:'lab0',m:8,t:'How the practice lab works',type:'content',bud:'This is where it all comes together. I\'ll tell you each task, and I\'ll cheer when you finish one!',html:`
+<p class="lead">You've practiced each tab on its own. Now you'll use the whole workbook together, the way you will every month.</p>
+<div class="body"><p>The practice lab is a working copy of the workbook with all five tabs connected. When you paste the BTA report, change the as-of date, or edit a row, every other tab updates instantly, just like the real file.</p></div>
+<h2>What you'll do</h2>
+<ol class="steps">
+<li><div><b>Load October's numbers</b>Paste the BTA report into Budget Reference, update the as-of date, and reconcile.</div></li>
+<li><div><b>Update the plan</b>Add a new purchase and move a delayed payment in the Planned Entry Table.</div></li>
+<li><div><b>Check the year</b>Read a monthly total from the Monthly Plan.</div></li>
+<li><div><b>Explain and save</b>Write a variance explanation on the Summary tab and pick the right file name.</div></li>
+</ol>
+<div class="note"><strong>Tips.</strong> A checklist above the workbook shows your progress, and the current task is highlighted. You can switch tabs at any time. If you get lost, use "Reset the practice workbook" under it to start over.</div>`},
+{id:'lab',m:8,t:'Practice lab: Your October monthly update',type:'lab',bud:'Let\'s start! Read task 1 in the checklist.'},
+
+/* ---------- Module 8: Scenarios ---------- */
+{id:'s1',m:9,t:'Scenario 1: Seasonal staffing',type:'scn',who:'PACE · Park Fund',bud:'Scenarios have more than one reasonable answer. Pick the best one. You can try again if you miss.',
+setup:'It is January. A program manager asks to add six seasonal staff for an expanded spring and summer camp season starting in April. Your Personnel Services line shows 47% spent, and the Summary flags it green.',
+q:'What should you do first?',
+o:[
+{t:'Approve the hires, since the line is green and has room.',r:'no',fb:'Green shows where you are against the current plan. It does not account for new staff. Hiring without updating the plan can create a shortfall in June.'},
+{t:'Estimate the cost of the six positions by pay date from April through August, add it to the plan, and review the result with your Budget Analyst before the hires are approved.',r:'best',fb:'Right. Seasonal costs land in specific months. Adding them to the plan shows whether Personnel Services can absorb them, and your Budget Analyst can confirm before anyone is hired.'},
+{t:'Move money from Supplies and Materials to Personnel Services in the workbook.',r:'no',fb:'The workbook does not move budget between categories. Transfers go through FMD and follow Department procedures.'},
+{t:'Wait until June to see whether there is money left.',r:'part',fb:'Waiting removes your options. By June it is too late to adjust other spending if the line runs short.'}
+]},
+{id:'s2',m:9,t:'Scenario 2: Software renewal increase',type:'scn',who:'ITS · Park Fund',bud:'Price changes happen all the time. The plan should always show your best current number.',
+setup:'Your plan includes an $18,000 annual software maintenance renewal in October. The vendor quote arrives in August at $20,700, a 15% increase.',
+q:'How should you update the tool?',
+o:[
+{t:'Leave the plan at $18,000. The difference is small.',r:'no',fb:'$2,700 is not small for a single line, and leaving the old figure means the Summary understates October spending.'},
+{t:'Change the Planned Amount and the October amount to $20,700, find an offset within the category if needed, and note the increase for your Budget Analyst.',r:'best',fb:'Right. The plan should always reflect the best current information, and flagging the increase early gives FMD time to help if there is no offset.'},
+{t:'Spread the $2,700 increase across the remaining months to keep October on plan.',r:'no',fb:'That hides the real timing. The renewal will post in October, so October should show the full amount.'}
+]},
+{id:'s3',m:9,t:'Scenario 3: High encumbrance from a carryover PO',type:'scn',who:'MSD · Park Fund',bud:'Remember the purchase you followed in Module 1? A PO that\'s fully paid but still open keeps money locked up.',
+setup:'In November, your Other Services and Charges line shows a large encumbrance. You trace $22,000 of it to a purchase order from last fiscal year. The work was finished in June and the final invoice was paid.',
+q:'What is the best action?',
+o:[
+{t:'Plan another $22,000 of spending for the same work this fiscal year.',r:'no',fb:'The work is complete. Planning it again would double count it and make your plan look larger than the real need.'},
+{t:'Ignore it. Encumbrances clear on their own at year-end.',r:'part',fb:'Some do, but an open PO keeps $22,000 out of your available balance all year. That money could be used now.'},
+{t:'Confirm the PO status, then ask for the remaining balance to be closed out through your procurement contact and Budget Analyst.',r:'best',fb:'Right. Closing a fully paid PO releases the leftover encumbrance and raises your available balance.'}
+]},
+{id:'s4',m:9,t:'Scenario 4: Delayed invoice',type:'scn',who:'Any division',bud:'You practiced this one. Think about what keeps every future month accurate.',
+setup:'You planned $12,400 in November for a facility assessment. The vendor tells you the report, and the invoice, will now come in February. The November Summary shows the line as red because actuals are far below plan.',
+q:'How do you handle it?',
+o:[
+{t:'Move the $12,400 from November to February in the Planned Entry Table and write a short explanation.',r:'best',fb:'Right. The money is still needed, just later. Moving it keeps future months accurate, and the note tells FMD why November changed.'},
+{t:'Remove the line, since the money was not spent.',r:'no',fb:'The commitment still exists. Removing it makes the money look free, and February will then appear overspent.'},
+{t:'Leave it as is. It will catch up in February.',r:'part',fb:'The annual total is right, but every month from November to January will show a red flag that someone has to ask about.'}
+]},
+{id:'s5',m:9,t:'Scenario 5: Over plan at quarter end',type:'scn',who:'Any division',bud:'Before you react to a red flag, find out what caused it.',
+setup:'At the end of September, Supplies and Materials shows $31,200 actual against $25,000 planned to date, about 25% over plan.',
+q:'What is the right response?',
+o:[
+{t:'Write "Timing." in the explanation column.',r:'no',fb:'One word does not tell anyone whether this is early buying or a real overrun.'},
+{t:'Find which purchases drove the overage, decide whether it is early timing or extra cost, update future months, and write a specific explanation.',r:'best',fb:'Right. If it was early buying, later months come down. If it was extra cost, the annual total may need help from your Budget Analyst.'},
+{t:'Stop all supply purchases for the rest of the year.',r:'no',fb:'That can disrupt programs and may not be needed. First find out what happened.'}
+]},
+
+{id:'fx',m:10,t:'Final assessment',type:'exam',bud:'You\'ve got this! Part 2 has you work in the workbook, just like the practice lab. Take your time.'},
+{id:'wr',m:11,t:'Course complete',type:'done',bud:'You did it! Keep the quick reference handy for your first few monthly updates.'}
+];
+
+const EXAM=[
+{t:'M-NCPPC\'s fiscal year runs from',o:['January 1 to December 31','July 1 to June 30','October 1 to September 30','April 1 to March 31'],a:1},
+{t:'A contract for mowing services belongs in which category?',o:['Personnel Services','Supplies and Materials','Other Services and Charges','Capital Outlay'],a:2},
+{t:'When a purchase order is approved, the money becomes',o:['An actual','An encumbrance','A lapse','A variance'],a:1},
+{t:'Which tab replaced the retired Expense Entry Table as the source of actuals?',o:['Summary','Planned Entry Table','Budget Reference','Instructions'],a:2},
+{t:'Budget $120,000, actuals $46,000, encumbrances $14,000. Available balance is',o:['$74,000','$60,000','$106,000','$32,000'],a:1},
+{t:'Planned to date is $40,000 and actual to date is $43,600. Using this course\'s flags, the line is',o:['Green','Yellow','Red','Not flagged'],a:1},
+{t:'An annual $6,000 maintenance renewal is paid in May. Its plan should show',o:['$500 every month','$6,000 in May','$3,000 in May and $3,000 in June','$6,000 in July'],a:1},
+{t:'A month has three biweekly pay dates and payroll costs $9,500 per pay date. Planned Personnel Services for that month is',o:['$19,000','$28,500','$9,500','$23,750'],a:1},
+{t:'When loading the BTA report you should use',o:['Paste Link, so it updates','Paste Values','Paste, to keep the report\'s formatting','Paste as Picture'],a:1},
+{t:'A vendor moves a planned December payment to March. You should',o:['Delete the line','Move the amount to March and add a note','Leave December as is','Split it across December to March'],a:1},
+{t:'The Monthly Plan shows Capital Outlay planned at $20,000 against a $34,000 budget. This most likely means',o:['The workbook has an error','$14,000 is unplanned and may lapse unless a purchase is planned or the money is redirected','$14,000 has already been spent','Nothing; plans never match budgets'],a:1},
+{t:'Which explanation best meets the "what, why, what next" standard?',o:['"Over plan."','"Timing."','"Mower parts ordered in August instead of October for early repairs. October plan reduced by the same amount; no change to the annual total."','"See Budget Analyst."'],a:2}
+];
+const PASS=80;
+
+/* ---------- SCORM 1.2 ---------- */
+const SC={api:null,start:Date.now(),
+ find(w){let n=0;try{while(w&&!w.API&&w.parent&&w.parent!==w&&n<10){w=w.parent;n++}return (w&&w.API)||null}catch(e){return null}},
+ init(){try{this.api=this.find(window)||(window.opener?this.find(window.opener):null)}catch(e){this.api=null}
+  if(this.api){try{this.api.LMSInitialize('');const s=this.get('cmi.core.lesson_status');if(!s||s==='not attempted')this.set('cmi.core.lesson_status','incomplete')}catch(e){this.api=null}}
+  return !!this.api},
+ get(k){try{return this.api?String(this.api.LMSGetValue(k)||''):''}catch(e){return ''}},
+ set(k,v){try{if(this.api)this.api.LMSSetValue(k,String(v))}catch(e){}},
+ commit(){try{if(this.api)this.api.LMSCommit('')}catch(e){}},
+ finish(){if(!this.api)return;const t=Math.round((Date.now()-this.start)/1000),h=String(Math.floor(t/3600)).padStart(4,'0'),m=String(Math.floor(t%3600/60)).padStart(2,'0'),s=String(t%60).padStart(2,'0');
+  this.set('cmi.core.session_time',h+':'+m+':'+s);this.set('cmi.core.exit','suspend');this.commit();try{this.api.LMSFinish('')}catch(e){}this.api=null}
+};
+const LMS=SC.init();
+const LSKEY='bptt-course-v2';
+
+/* ---------- state ---------- */
+let st={i:0,d:{},x:null,u:0};
+function loadState(saved){
+ if(saved&&typeof saved==='object'&&saved.d){st=Object.assign(st,saved);return}
+ let raw='';
+ if(LMS)raw=SC.get('cmi.suspend_data');
+ else{try{raw=localStorage.getItem(LSKEY)||''}catch(e){}}
+ if(raw){try{const o=JSON.parse(raw);st={i:o.i|0,d:Object.fromEntries((o.d||[]).map(k=>[k,1])),x:o.x||null,u:o.u|0}}catch(e){}}
+}
+function save(){
+ const o={i:st.i,d:Object.keys(st.d),x:st.x,u:st.u},raw=JSON.stringify(o);
+ if(LMS){SC.set('cmi.suspend_data',raw);SC.set('cmi.core.lesson_location',S[st.i].id);SC.commit()}
+ else{try{localStorage.setItem(LSKEY,raw)}catch(e){}}
+}
+
+/* ---------- navigation ---------- */
+function maxAllowed(){if(st.u)return S.length-1;for(let k=0;k<S.length;k++)if(!st.d[S[k].id])return k;return S.length-1}
+function markDone(id){if(!st.d[id]){st.d[id]=1;save();renderMenu();renderProg();updateNext()}}
+function renderProg(){const req=S.filter(s=>s.type!=='done'),n=req.filter(s=>st.d[s.id]).length,p=Math.round(n/req.length*100);$('progbar').style.width=p+'%';$('progtxt').textContent=p+'% complete'}
+function renderMenu(){
+ const ma=maxAllowed();
+ $('menu').innerHTML=MODS.map((m,mi)=>{const items=S.map((s,i)=>[s,i]).filter(([s])=>s.m===mi);
+  return `<div class="mod"><h4>${m}</h4>${items.map(([s,i])=>`<button type="button" data-go="${i}" class="${st.d[s.id]?'done':''}" ${i>ma?'disabled':''} ${i===st.i?'aria-current="step"':''}><span class="ck" aria-hidden="true">${st.d[s.id]?'✓':''}</span><span>${s.t}</span></button>`).join('')}</div>`}).join('');
+}
+function go(n){if(n<0||n>=S.length||n>maxAllowed())return;st.i=n;save();render();$('main').focus({preventScroll:true});window.scrollTo(0,0);if(matchMedia('(max-width:820px)').matches)$('menudet').open=false}
+function updateNext(){const b=$('next'),g=$('gate');if(!b)return;const ok=st.d[S[st.i].id]||st.u;b.disabled=!ok||st.i===S.length-1;if(g)g.textContent=ok?'':'Complete the activity on this screen to continue.'}
+function done(id,msg){markDone(id);if(msg)budSay(msg,'cheer')}
+
+/* ---------- renderers ---------- */
+const R={
+ content:s=>s.html,
+ check:s=>(s.pre||`<p class="lead">Answer each question, then check your answers. Knowledge checks are not scored.</p>`)+qHTML(s.id,s.q)+`<button type="button" class="btn" id="chk">Check my answers</button><p class="res" id="res" aria-live="polite"></p>`,
+ scn:s=>`<div class="scn"><div class="who">${s.who}</div><p>${s.setup}</p><p><strong>${s.q}</strong></p><div class="choices" id="ch">${s.o.map((o,k)=>`<button type="button" data-k="${k}">${o.t}</button>`).join('')}</div><div id="sfb" aria-live="polite"></div></div><p class="sample">Practice scenario. Names and amounts are examples.</p>`,
+ tour:s=>s.html+xlFrame()+`<p class="gate" id="tourct" aria-live="polite"></p>`,
+ sort:()=>sortHTML(),life:()=>lifeHTML(),
+ sim1:()=>`<p class="lead">You are the budget contact for a practice division. The October BTA report has been run. Follow each task to load it into the Budget Reference tab.</p><div id="simtask"></div>${xlFrame()}<div id="simfb" aria-live="polite"></div><div class="prompt"><strong>Your BTA report (practice)</strong><br>Fund: Park Fund · AU 10450 · Report run date: 10/31/${Y1} · Report total budget: ${money(1284600)}</div>`,
+ simfix:()=>fixHTML(),sim2:()=>sim2HTML(),simps:()=>psHTML(),simmove:()=>moveHTML(),simmp:()=>mpHTML(),sim3:()=>sim3HTML(),simexp:()=>expHTML(),lab:()=>labHTML(),
+ exam:()=>examHTML(),done:()=>doneHTML()
+};
+function qHTML(id,qs){return qs.map((q,k)=>`<fieldset class="q" id="${id}-q${k}"><legend>${k+1}. ${q.t}</legend>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="${id}-${k}" value="${j}"><span>${o}</span></label>`).join('')}<div class="fbx"></div></fieldset>`).join('')}
+
+function render(){
+ const s=S[st.i];
+ $('main').innerHTML=`${s.top||''}<div class="crumb">${MODS[s.m]}</div><h1>${s.t}</h1>${R[s.type](s)}
+ <div class="foot"><button type="button" class="btn ghost" id="back" ${st.i===0?'disabled':''}>Back</button><span class="gate" id="gate" aria-live="polite"></span><button type="button" class="btn" id="next">${st.i===S.length-2?'Finish':'Next'}</button></div>`;
+ $('back').onclick=()=>go(st.i-1);
+ $('next').onclick=()=>go(st.i+1);
+ if(s.bud)budSay(s.bud,s.type==='done'?'cheer':'happy');
+ if(s.type==='content'||s.type==='tour')markDone(s.id);
+ (B[s.type]||(()=>{}))(s);
+ renderMenu();renderProg();updateNext();
+}
+
+/* ---------- binders ---------- */
+const B={
+ check(s){$('chk').onclick=()=>{
+  let all=true;const picks=s.q.map((q,k)=>{const r=document.querySelector(`input[name="${s.id}-${k}"]:checked`);if(!r)all=false;return r?+r.value:-1});
+  if(!all){$('res').textContent='Answer every question first.';budSay('Looks like a question was skipped. Answer them all, then check again.','think');return}
+  let right=0;s.q.forEach((q,k)=>{const fs=$(`${s.id}-q${k}`);fs.querySelectorAll('.opt').forEach((l,j)=>{l.classList.toggle('right',j===q.a);l.classList.toggle('wrong',j===picks[k]&&j!==q.a)});
+   const ok=picks[k]===q.a;if(ok)right++;fs.querySelector('.fbx').innerHTML=`<div class="fb ${ok?'good':'bad'}"><strong>${ok?'Correct.':'Not quite.'}</strong> ${q.fb}</div>`});
+  $('res').textContent=`You answered ${right} of ${s.q.length} correctly.`+(right<s.q.length?' Review the explanations, then continue.':' Nice work.');
+  done(s.id);budSay(right===s.q.length?'Perfect score! Select Next when you\'re ready.':'Read the explanations under the ones you missed. They\'ll come up again later.',right===s.q.length?'cheer':'think')}},
+ scn(s){$('ch').querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=s.o[+b.dataset.k];
+  b.classList.add(o.r==='best'?'best':o.r==='part'?'part':'no');
+  $('sfb').innerHTML=`<div class="fb ${o.r==='best'?'good':o.r==='part'?'mid':'bad'}"><strong>${o.r==='best'?'Best choice.':o.r==='part'?'Partly right.':'Not the best choice.'}</strong> ${o.fb}${o.r==='best'?'':' Try another option.'}</div>`;
+  if(o.r==='best')done(s.id,'That\'s how an experienced budget contact would handle it!');else budSay('Close, but think about what protects the plan and the money. Try another option.','think')})},
+ tour(){tourBind()},sort(){sortBind()},life(){lifeBind()},sim1(){sim1Bind()},simfix(){fixBind()},sim2(){sim2Bind()},simps(){psBind()},simmove(){moveBind()},simmp(){mpBind()},sim3(){sim3Bind()},simexp(){expBind()},lab(){labBind()},exam(){examBind()},done(){doneBind()}
+};
+
+/* ---------- exercise: sort expenses ---------- */
+const SORT=[
+ ['Summer camp counselor wages',0,'Wages are the cost of people.'],
+ ['Printer paper and toner for the front desk',1,'Paper and toner get used up.'],
+ ['Annual maintenance for registration software',2,'Software maintenance is a service.'],
+ ['A new zero-turn mower for park grounds',3,'A mower is lasting equipment.'],
+ ['Staff uniforms and safety vests',1,'Uniforms are supplies the staff wear out.'],
+ ['Consultant to facilitate a strategic planning retreat',2,'A consultant provides a service.'],
+ ['Overtime for a weekend special event',0,'Overtime is a payroll cost.'],
+ ['Pickup truck for the maintenance crew',3,'Vehicles are capital equipment.']
+];
+const SHORT=['Personnel','Supplies','Services','Capital'];
+function sortHTML(){return `<p class="lead">Put each expense in the right category. Click a category for each item, then check your work.</p>
+<div class="task"><span class="n">Your task</span><p>Choose a category for all eight expenses.</p></div>
+<div id="sortlist">${SORT.map((r,i)=>`<div class="sortrow"><strong>${r[0]}</strong><div class="pick" data-i="${i}">${CATS.map((c,ci)=>`<button type="button" data-c="${ci}" aria-pressed="false">${c}</button>`).join('')}</div></div>`).join('')}</div>
+<div class="inrow"><button type="button" class="btn" id="sortchk">Check my answers</button></div><div id="sortfb" aria-live="polite"></div>`}
+function sortBind(){const pick={};
+ document.querySelectorAll('#sortlist .pick').forEach(p=>p.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+p.dataset.i;pick[i]=+b.dataset.c;p.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.classList.remove('good','bad');x.setAttribute('aria-pressed',x===b)})}));
+ $('sortchk').onclick=()=>{if(Object.keys(pick).length<SORT.length){budSay(`You've sorted ${Object.keys(pick).length} of 8. Pick a category for every item first.`,'think');return}
+  let right=0;const miss=[];SORT.forEach((r,i)=>{const p=document.querySelector(`#sortlist .pick[data-i="${i}"] [data-c="${pick[i]}"]`);const ok=pick[i]===r[1];p.classList.add(ok?'good':'bad');if(ok)right++;else miss.push(`<li><strong>${r[0]}:</strong> ${CATS[r[1]]}. ${r[2]}</li>`)});
+  if(right===SORT.length){$('sortfb').innerHTML='<div class="fb good"><strong>All 8 correct.</strong> You can sort expenses like a pro.</div>';done('b3','All eight! You\'re a natural at this.')}
+  else{$('sortfb').innerHTML=`<div class="fb bad"><strong>${right} of 8 correct.</strong> Fix the ones in red:<ul>${miss.join('')}</ul></div>`;budSay('Almost! Check the red ones. I put the reason for each one in the feedback.','think')}}}
+
+/* ---------- exercise: purchase lifecycle ---------- */
+const LIFE=[
+ {s:'Start of the year',d:'Your Supplies and Materials budget is $10,000. Nothing has been bought yet.',v:[10000,0,0,10000],q:null},
+ {s:'1. Requisition',d:'You submit a request to buy $2,000 of camp supplies. A requisition is only a request. Nothing is committed yet.',v:[10000,0,0,10000],q:{t:'What is the available balance after the requisition?',o:[10000,8000,12000],a:0,why:'A requisition is only a request, so the numbers don\'t change.'}},
+ {s:'2. Purchase order approved',d:'Purchasing approves a $2,000 purchase order. The money is now reserved for this vendor.',v:[10000,0,2000,8000],q:{t:'What is the available balance now?',o:[10000,8000,6000],a:1,why:'The approved PO creates a $2,000 encumbrance, which reduces available balance.'}},
+ {s:'3. Goods received',d:'The supplies arrive. You confirm the delivery, but the invoice has not been paid yet.',v:[10000,0,2000,8000],q:null},
+ {s:'4. Invoice paid',d:'The vendor\'s invoice is $1,950, a little less than the PO. It is paid.',v:[10000,1950,50,8000],q:{t:'After the $1,950 payment, what is the encumbrance?',o:[2000,50,0],a:1,why:'$1,950 moves from encumbrance to actuals. $50 stays encumbered because the PO is still open.'}},
+ {s:'5. PO closed',d:'Since the order is complete, the PO is closed and the leftover $50 is released.',v:[10000,1950,0,8050],q:{t:'What is the available balance after the PO is closed?',o:[8000,8050,10000],a:1,why:'Closing the PO releases the $50 encumbrance back to available.'}}
+];
+function lifeHTML(){return `<p class="lead">Follow one purchase from request to payment and watch how it moves through the budget.</p>
+<div class="flow" id="lflow">${LIFE.slice(1).map((l,i)=>`<div data-i="${i+1}"><b>${l.s}</b></div>`).join('')}</div>
+<div class="counters" id="lcount"></div>
+<div class="prompt" id="lstep"></div>
+<div id="lfb" aria-live="polite"></div>`}
+function lifeBind(){let k=0,prev=LIFE[0].v;
+ const labels=['Budget','Actuals','Encumbrance','Available'];
+ const draw=(reveal)=>{const l=LIFE[k],v=reveal?l.v:prev;
+  $('lcount').innerHTML=labels.map((n,i)=>`<div class="${reveal&&k&&l.v[i]!==LIFE[k-1].v[i]?'chg':''}"><span>${n}</span><strong>${money(v[i])}</strong></div>`).join('');
+  document.querySelectorAll('#lflow div').forEach(d=>d.classList.toggle('on',+d.dataset.i<=k));
+  if(!reveal&&l.q){$('lstep').innerHTML=`<p><strong>${l.s}.</strong> ${l.d}</p><p><strong>Predict:</strong> ${l.q.t}</p><div class="pick" id="lpick">${l.q.o.map((o,i)=>`<button type="button" data-i="${i}">${money(o)}</button>`).join('')}</div>`;
+   $('lpick').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(+b.dataset.i===l.q.a){b.classList.add('good');$('lfb').innerHTML=`<div class="fb good"><strong>Correct.</strong> ${l.q.why}</div>`;budSay('Nice prediction! See how the boxes changed?','cheer');prev=l.v;draw(true)}else{b.classList.add('bad');$('lfb').innerHTML=`<div class="fb bad"><strong>Not quite.</strong> Think about whether money is just requested, reserved, or actually paid at this step.</div>`;budSay('Hint: requested money doesn\'t count, reserved money is an encumbrance, and paid money is an actual.','think')}});return}
+  $('lstep').innerHTML=`<p><strong>${l.s}.</strong> ${l.d}</p>${k<LIFE.length-1?'<button type="button" class="btn" id="lnext">Next step</button>':'<p><strong>That\'s the whole life of a purchase.</strong> Notice that available balance dropped when the PO was approved, not when the invoice was paid.</p>'}`;
+  if(k<LIFE.length-1)$('lnext').onclick=()=>{k++;$('lfb').innerHTML='';if(LIFE[k].q)draw(false);else{prev=LIFE[k].v;draw(true)}};else done('b4','You followed a purchase all the way through. Encumbrances will make sense from here on!')};
+ draw(true)}
+
+/* ---------- practice workbook frame ---------- */
+const TABS=[
+ {k:'ins',n:'Instructions',d:'<h3>Instructions</h3><p>Explains the purpose of each tab, the monthly deadline, the file naming rule, and the cell color legend that shows which cells you can edit. Read it whenever a new version is released.</p>'},
+ {k:'ref',n:'Budget Reference',d:'<h3>Budget Reference</h3><p>Holds the BTA report for your fund and accounting units: budget, actuals, encumbrances, and available balance by expense category. You paste the report here each month. Every other tab reads from it.</p>'},
+ {k:'pet',n:'Planned Entry Table',d:'<h3>Planned Entry Table</h3><p>One row per planned purchase, contract, or recurring cost. Each row has a description, expense category, Planned Amount, and twelve monthly columns from July to June. A row check confirms the months add up.</p>'},
+ {k:'mon',n:'Monthly Plan',d:'<h3>Monthly Plan</h3><p>Totals the Planned Entry Table by category and month, so you can see the shape of the year at a glance. It calculates automatically; you do not type here.</p>'},
+ {k:'sum',n:'Summary',d:'<h3>Summary</h3><p>Compares budget, planned to date, and actual to date for each category. It calculates available balance, variance, and spend rate, and shows a green, yellow, or red flag with a column for your explanation.</p>'}
+];
+function xlFrame(){return `<div class="xl" id="xl"><div class="tb"><span>${FY}_Spend_Plan_PRACTICE.xlsx</span><span>Practice workbook</span></div><div class="fx"><span>fx</span><code id="fx"></code></div><div class="grid" id="xlg"></div><div class="tabs" role="tablist" id="xltabs">${TABS.map(t=>`<button type="button" role="tab" data-t="${t.k}">${t.n}</button>`).join('')}</div></div>`}
+function setTab(k){document.querySelectorAll('#xltabs button').forEach(b=>{const on=b.dataset.t===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})}
+function tourBind(){const seen=new Set();const show=k=>{seen.add(k);setTab(k);document.querySelector(`#xltabs [data-t="${k}"]`).classList.add('seen');$('xlg').innerHTML=`<div class="tabinfo">${TABS.find(t=>t.k===k).d}</div>`;$('tourct').textContent=`${seen.size} of ${TABS.length} tabs explored.`+(seen.size===TABS.length?' You have seen every core tab.':'');
+  if(seen.size===TABS.length)budSay('You\'ve seen all five tabs! Next, you\'ll practice each one.','cheer');else budSay(`${TABS.length-seen.size} more tab${TABS.length-seen.size>1?'s':''} to go. Click the next one.`)};
+ document.querySelectorAll('#xltabs button').forEach(b=>b.onclick=()=>show(b.dataset.t));show('ins')}
+
+/* ---------- exercise: load BTA ---------- */
+function refGrid(rows5,sel,asof,hl){
+ const head=`<tr><th class="rh"></th>${['A','B','C','D','E'].map(c=>`<th>${c}</th>`).join('')}</tr>`;
+ const top=[['Division','Practice division','','',''],['Fund / AU','Park Fund','AU 10450','',''],['As-of date',asof||`09/30/${Y1}`,'','',''],['Category','Budget','Actuals','Encumbrance','Available']];
+ const data=rows5?rows5.map(r=>[r.c,money(r.b),money(r.a),money(r.e),money(r.b-r.a-r.e)]):BTA.map(()=>['','','','','']);
+ const sum=k=>rows5?rows5.reduce((a,r)=>a+(k==='v'?r.b-r.a-r.e:r[k]),0):0;
+ const tot=['Control total',money(sum('b')),money(sum('a')),money(sum('e')),money(sum('v'))];
+ const all=[...top,...data,tot];
+ return `<table>${head}${all.map((r,ri)=>`<tr><th class="rh">${ri+1}</th>${r.map((c,ci)=>{const id=String.fromCharCode(65+ci)+(ri+1);const bold=ri===3||ri===all.length-1;const cls=['cell'];if(sel===id)cls.push('sel');if(ci>0&&ri>3)cls.push('n');if(ri===all.length-1&&ci>0)cls.push('fm');else if(ri>3&&ci===4)cls.push('fm');else if(ri>3||ri===2&&ci===1)cls.push('in');if(hl===ri+1)cls.push('hl');return `<td class="${cls.join(' ')}" data-c="${id}">${bold?'<strong>'+c+'</strong>':c}</td>`}).join('')}</tr>`).join('')}</table>`;
+}
+function sim1Bind(){
+ let step=0,filled=false,asof='',sel='';
+ const T=['Open the <strong>Budget Reference</strong> tab.','Click cell <strong>A5</strong>, the first data row under the column headers, where the pasted data should start.','You have copied the BTA data from the report. Choose how to paste it.','Update the as-of date in cell B3 to match the report run date.','Compare the control total in row 9 with the report total budget shown below the workbook. Do they match?'];
+ const BT=['The BTA report always goes in the tab named for reference data. Look at the tab names along the bottom.','Row 4 holds the column headers, so data starts one row below it. Column A is the first column.','Think about which option brings in just the numbers, without formatting or links.','The report run date is in the gray box below the workbook. Type it as MM/DD/YYYY.','Find row 9, column B, and compare it with the report total budget.'];
+ const fb=(ok,msg)=>{$('simfb').innerHTML=`<div class="fb ${ok?'good':'bad'}">${msg}</div>`};
+ const draw=()=>{
+  $('simtask').innerHTML=step<5?`<div class="task"><span class="n">Task ${step+1} of 5</span><p>${T[step]}</p></div>`+(step===2?`<div class="pick" id="paste"><button type="button" data-p="p">Paste (Ctrl+V)</button><button type="button" data-p="v">Paste Values</button><button type="button" data-p="l">Paste Link</button></div>`:'')+(step===3?`<div class="inrow"><label for="asof">Cell B3</label><input id="asof" type="text" inputmode="numeric" placeholder="MM/DD/YYYY" autocomplete="off"><button type="button" class="btn" id="asofok">Enter</button></div>`:'')+(step===4?`<div class="pick" id="rec"><button type="button" data-r="y">Yes, they match</button><button type="button" data-r="n">No, they do not match</button></div>`:''):`<div class="task"><span class="n">Done</span><p>The BTA report is loaded and reconciled. Every other tab now reads from current data.</p></div>`;
+  if(step===0){$('xlg').innerHTML=`<div class="tabinfo"><p>The workbook opened on the Instructions tab.</p></div>`;setTab('ins')}
+  else{setTab('ref');$('xlg').innerHTML=refGrid(filled?BTA:null,sel,asof);$('fx').textContent=sel||''}
+  if(step<5)budSay(BT[step]);
+  bindStep()};
+ const bindStep=()=>{
+  document.querySelectorAll('#xltabs button').forEach(b=>b.onclick=()=>{if(step!==0)return;if(b.dataset.t==='ref'){step=1;fb(true,'Correct. The BTA report always goes in Budget Reference.');draw()}else{fb(false,`That is the ${b.textContent} tab. The BTA report belongs in the tab that holds reference data from the financial system.`);budSay('Not that one. Look for the tab with "Reference" in the name.','think')}});
+  if(step===1)document.querySelectorAll('#xlg td.cell').forEach(td=>td.onclick=()=>{sel=td.dataset.c;if(sel==='A5'){step=2;fb(true,'Correct. A5 is the first data cell under the headers in row 4.');draw()}else{fb(false,`You selected ${sel}. Pasting there would ${/^[A-E][1-4]$/.test(sel)?'overwrite the header area':'start the data in the wrong row'}. Find row 5, column A.`);draw();budSay('Row numbers run down the left side. Column letters run across the top. Find where row 5 meets column A.','think')}});
+  if(step===2)$('paste').querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(p==='v'){filled=true;step=3;fb(true,'Correct. Paste Values brings in the numbers only, so the workbook formulas and formats stay intact.');draw()}else{fb(false,p==='p'?'A regular paste also brings the report\'s formatting and can break formulas. Try again.':'Paste Link ties the workbook to the report file. When that file moves, every value breaks. Try again.');budSay('Remember the rule from the lesson: values, not formats.','think')}});
+  if(step===3){const go3=()=>{const v=$('asof').value.trim();if(v===`10/31/${Y1}`||v===`${Y1}-10-31`){asof=`10/31/${Y1}`;step=4;fb(true,'Correct. The as-of date now matches the report.');draw()}else{fb(false,'Check the report run date below the workbook and enter it as MM/DD/YYYY.');budSay(`It's 10/31/${Y1}. Type it exactly like that.`,'think')}};$('asofok').onclick=go3;$('asof').onkeydown=e=>{if(e.key==='Enter')go3()}}
+  if(step===4)$('rec').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.r==='y'){step=5;fb(true,`Correct. Row 9 shows ${money(1284600)}, the same as the report. If it had not matched, you would recheck the copied range for a missing row or AU.`);draw();done('m3b','Loaded and reconciled! That\'s the hardest part of the monthly routine.')}else fb(false,'Look again at row 9, column B, and compare it with the report total budget.')});
+ };
+ draw();
+}
+
+/* ---------- exercise: find missing row ---------- */
+function fixHTML(){return `<p class="lead">This time someone else loaded the report, and the control total doesn't match. Find out why.</p>
+<div class="prompt"><strong>BTA report (practice)</strong><br>Report total budget: ${money(1284600)}</div>
+<div class="xl"><div class="tb"><span>${FY}_Spend_Plan_PRACTICE.xlsx · Budget Reference</span><span>Practice workbook</span></div><div class="grid" id="fixg">${refGrid(BTA.filter((r,i)=>i!==1),'', `10/31/${Y1}`)}</div></div>
+<div class="prompt"><strong>Step 1.</strong> How much lower is the tab's control total than the report?
+<div class="inrow"><label for="fx1">Difference</label><input id="fx1" inputmode="numeric" placeholder="$0" autocomplete="off"><button type="button" class="btn" id="fx1ok">Check</button></div><div id="fx1fb"></div></div>
+<div class="prompt" id="fx2wrap" hidden><strong>Step 2.</strong> Which category is missing from the tab?
+<div class="pick" id="fx2">${CATS.map((c,i)=>`<button type="button" data-i="${i}">${c}</button>`).join('')}</div><div id="fx2fb"></div></div>
+<div class="prompt" id="fx3wrap" hidden><strong>Step 3.</strong> What is the right fix?
+<div class="pick" id="fx3"><button type="button" data-i="0">Type $96,500 into the control total</button><button type="button" data-i="1">Recopy the full report range and paste values again</button><button type="button" data-i="2">Leave it and tell no one</button></div><div id="fx3fb"></div></div>`}
+function fixBind(){
+ const fix=()=>{const v=num($('fx1').value);if(v===96500||v===-96500){$('fx1fb').innerHTML='<div class="fb good">Correct. $1,284,600 − $1,188,100 = $96,500.</div>';$('fx2wrap').hidden=false;budSay('Now look for a category in the report with a budget of exactly $96,500.')}else{$('fx1fb').innerHTML='<div class="fb bad">Subtract the tab\'s control total in column B from the report total.</div>';budSay('Report total minus the tab total. The tab total is in the bottom row, column B.','think')}};
+ $('fx1ok').onclick=fix;$('fx1').onkeydown=e=>{if(e.key==='Enter')fix()};
+ $('fx2').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(+b.dataset.i===1){b.classList.add('good');$('fx2fb').innerHTML='<div class="fb good">Correct. Supplies and Materials, with a $96,500 budget, was left out of the copied range.</div>';$('fx3wrap').hidden=false;budSay('Last step: how do you fix it the right way?')}else{b.classList.add('bad');$('fx2fb').innerHTML='<div class="fb bad">That category is in the tab. Look for the one that isn\'t listed.</div>'}});
+ $('fx3').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(+b.dataset.i===1){b.classList.add('good');$('fx3fb').innerHTML='<div class="fb good"><strong>Correct.</strong> Never type over a total. Fix the source by pasting the complete report, then the totals reconcile on their own.</div>';done('m3x','Great detective work! A missing row is the most common loading mistake.')}else{b.classList.add('bad');$('fx3fb').innerHTML=`<div class="fb bad">${+b.dataset.i===0?'Typing over a formula hides the problem and the category data is still missing.':'A mismatch always needs fixing before you move on.'}</div>`;budSay('Fix the data, not the total.','think')}});
+}
+
+/* ---------- exercise: planned entry ---------- */
+const PE=[
+ {d:'Annual software maintenance renewal, paid in October',cat:2,amt:18000,m:{3:18000}},
+ {d:'Office and field supplies, ordered quarterly at $600, paid in Sep, Dec, Mar, Jun',cat:1,amt:2400,m:{2:600,5:600,8:600,11:600}}
+];
+function rowCells(ri,mfill,ro){return MONTHS.map((m,mi)=>`<td><input id="pm${ri}-${mi}" inputmode="numeric" aria-label="${m}, row ${ri+1}" ${ro&&ro.includes(mi)?'readonly':''} value="${mfill&&mfill[mi]!=null?mfill[mi]:''}"></td>`).join('')}
+function sim2HTML(){return `<p class="lead">Your division has two new items to plan. Fill in the Planned Entry Table so each row has the right category, Planned Amount, and monthly amounts.</p>
+<div class="task"><span class="n">Your tasks</span><p>Row 1: an $18,000 annual software maintenance renewal, paid in October.<br>Row 2: $2,400 of supplies, ordered four times a year at $600 each, paid in September, December, March, and June.</p></div>
+<div class="xl"><div class="tb"><span>${FY}_Spend_Plan_PRACTICE.xlsx · Planned Entry Table</span><span>Practice workbook</span></div>
+<div class="grid"><table class="pe"><thead><tr><th>Description</th><th>Category</th><th class="n">Planned Amount</th>${MONTHS.map(m=>`<th class="n">${m}</th>`).join('')}<th class="n">Row total</th><th>Check</th></tr></thead><tbody>
+${PE.map((r,ri)=>`<tr><td style="white-space:normal;min-width:200px">${r.d}</td><td><select id="pc${ri}" aria-label="Category, row ${ri+1}"><option value="">Choose…</option>${CATS.map((c,ci)=>`<option value="${ci}">${c}</option>`).join('')}</select></td><td><input class="amt" id="pa${ri}" inputmode="numeric" aria-label="Planned Amount, row ${ri+1}"></td>${rowCells(ri)}<td class="n" id="pt${ri}">$0</td><td id="pk${ri}">–</td></tr>`).join('')}
+</tbody></table></div></div>
+<p class="sample">Scroll the table sideways to see all twelve months. Leave a month blank when nothing is planned.</p>
+<div class="inrow"><button type="button" class="btn" id="pecheck">Check my entries</button><button type="button" class="btn ghost" id="pehint">Show me how</button><button type="button" class="btn ghost" id="peclear">Clear</button></div>
+<div id="pefb" aria-live="polite"></div>`}
+function rowTot(ri){return MONTHS.reduce((a,_,mi)=>a+num($(`pm${ri}-${mi}`).value),0)}
+function sim2Bind(){
+ const upd=()=>PE.forEach((r,ri)=>{const t=rowTot(ri),a=num($(`pa${ri}`).value);$(`pt${ri}`).textContent=money(t);const k=$(`pk${ri}`);if(!a&&!t){k.textContent='–';k.className=''}else if(t===a){k.textContent='OK';k.className='good'}else{k.textContent='Off by '+money(Math.abs(a-t));k.className='bad'}});
+ document.querySelectorAll('.pe input').forEach(i=>i.addEventListener('input',upd));
+ $('pc0').addEventListener('change',()=>budSay($('pc0').value==='2'?'Yes, software maintenance is a service. Now type 18000 as the Planned Amount.':'Hmm. Is software maintenance a thing we use up, or a service? Try again.',$('pc0').value==='2'?'happy':'think'));
+ $('pecheck').onclick=()=>{const msgs=[];let ok=true;
+  PE.forEach((r,ri)=>{const errs=[];if($(`pc${ri}`).value===''||+$(`pc${ri}`).value!==r.cat)errs.push(`category should be ${CATS[r.cat]}`);
+   if(num($(`pa${ri}`).value)!==r.amt)errs.push(`Planned Amount should be ${money(r.amt)}`);
+   const bad=MONTHS.filter((m,mi)=>num($(`pm${ri}-${mi}`).value)!==(r.m[mi]||0));if(bad.length)errs.push(`check these months: ${bad.join(', ')}`);
+   if(errs.length){ok=false;msgs.push(`<li>Row ${ri+1}: ${errs.join('; ')}.</li>`)}});
+  $('pefb').innerHTML=ok?`<div class="fb good"><strong>Well done.</strong> Both rows are complete and each row's months add up to its Planned Amount. The renewal sits entirely in October, and the supplies follow the quarterly order months.</div>`:`<div class="fb bad"><strong>Almost there.</strong><ul>${msgs.join('')}</ul>Use "Show me how" if you get stuck.</div>`;
+  if(ok)done('m4b','Both rows check out. You just built your first spend plan lines!');else budSay('Read the list in the red box. It tells you exactly which cells to fix.','think')};
+ $('pehint').onclick=()=>{PE.forEach((r,ri)=>{$(`pc${ri}`).value=r.cat;$(`pa${ri}`).value=r.amt;MONTHS.forEach((m,mi)=>$(`pm${ri}-${mi}`).value=r.m[mi]||'')});upd();$('pefb').innerHTML='<div class="fb mid">The correct entries are filled in. Notice that blank months mean zero. Select "Check my entries" to finish.</div>';budSay('Study how the amounts sit in their months, then select "Check my entries."')};
+ $('peclear').onclick=()=>{document.querySelectorAll('.pe input').forEach(i=>i.value='');document.querySelectorAll('.pe select').forEach(s=>s.value='');upd();$('pefb').innerHTML=''};
+}
+
+/* ---------- exercise: Personnel Services ---------- */
+function psHTML(){return `<p class="lead">Plan a full year of Personnel Services for a practice section.</p>
+<div class="task"><span class="n">Your task</span><p>Career staff cost <strong>${money(PS_CAREER)} per pay date</strong>. Six summer seasonal staff add <strong>${money(PS_SEAS)} per pay date</strong>, but only in <strong>June, July, and August</strong>. Fill in each month. July and August are done as examples.</p></div>
+<div class="xl"><div class="tb"><span>${FY}_Spend_Plan_PRACTICE.xlsx · Planned Entry Table</span><span>Practice workbook</span></div>
+<div class="grid"><table class="pe"><thead><tr><th></th>${MONTHS.map(m=>`<th class="n">${m}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>
+<tr><th>Pay dates</th>${PAYS.map(p=>`<td class="n${p===3?' hl':''}" style="${p===3?'background:#fff3c4':''}"><strong>${p}</strong></td>`).join('')}<td class="n">26</td></tr>
+<tr><th>Seasonal?</th>${MONTHS.map((m,i)=>`<td class="n">${SEAS_M.includes(i)?'Yes':''}</td>`).join('')}<td></td></tr>
+<tr><th>Planned</th>${rowCells(9,{0:psMonth(0),1:psMonth(1)},[0,1])}<td class="n" id="pst">$0</td></tr>
+</tbody></table></div></div>
+<div class="note"><strong>Worked example, July:</strong> 2 pay dates × ${money(PS_CAREER)} = ${money(2*PS_CAREER)} for career staff, plus 2 × ${money(PS_SEAS)} = ${money(2*PS_SEAS)} for seasonal staff. Total ${money(psMonth(0))}.</div>
+<p class="sample">Practice pay calendar and costs. Use your actual payroll calendar and position costs for real planning.</p>
+<div class="inrow"><button type="button" class="btn" id="pschk">Check my plan</button><button type="button" class="btn ghost" id="pshint">Show me how</button></div>
+<div id="psfb" aria-live="polite"></div>`}
+function psBind(){
+ const upd=()=>{$('pst').textContent=money(rowTot(9))};upd();
+ document.querySelectorAll('.pe input').forEach(i=>i.addEventListener('input',upd));
+ $('pm9-3').addEventListener('focus',()=>budSay('October is highlighted because it has three pay dates. No seasonal staff in October, so it\'s 3 × $9,500.'));
+ $('pm9-11').addEventListener('focus',()=>budSay('June has seasonal staff again. Add career and seasonal costs together.'));
+ $('pschk').onclick=()=>{const bad=MONTHS.filter((m,mi)=>num($(`pm9-${mi}`).value)!==psMonth(mi));
+  if(!bad.length){$('psfb').innerHTML=`<div class="fb good"><strong>Correct.</strong> Your plan totals ${money(rowTot(9))}. October and April are higher because of the third pay date, and June through August are higher because of seasonal staff. A flat 1/12 plan would have shown ${money(rowTot(9)/12)} every month and flagged those months for no reason.</div>`;done('m4s','You planned payroll like a Budget Analyst. Those third paydays won\'t surprise you!')}
+  else{$('psfb').innerHTML=`<div class="fb bad"><strong>Check these months:</strong> ${bad.join(', ')}. For each month: pay dates × ${money(PS_CAREER)}, plus pay dates × ${money(PS_SEAS)} if seasonal staff work that month.</div>`;budSay(`Take ${bad[0]}: count its pay dates in the yellow row, multiply, and add seasonal if it says "Yes."`,'think')}};
+ $('pshint').onclick=()=>{MONTHS.forEach((m,mi)=>$(`pm9-${mi}`).value=psMonth(mi));upd();$('psfb').innerHTML='<div class="fb mid">All months are filled in. Compare October and April with the others, then select "Check my plan."</div>'};
+}
+
+/* ---------- exercise: move a payment ---------- */
+function moveHTML(){return `<p class="lead">Plans change. Practice updating an existing line when a payment is delayed.</p>
+<div class="task"><span class="n">Your task</span><p>The vendor for the facility condition assessment says the report and invoice will come in <strong>February</strong> instead of November. Update the row, then choose the best note.</p></div>
+<div class="xl"><div class="tb"><span>${FY}_Spend_Plan_PRACTICE.xlsx · Planned Entry Table</span><span>Practice workbook</span></div>
+<div class="grid"><table class="pe"><thead><tr><th>Description</th><th class="n">Planned Amount</th>${MONTHS.map(m=>`<th class="n">${m}</th>`).join('')}<th class="n">Row total</th></tr></thead><tbody>
+<tr><td style="white-space:normal;min-width:180px">Facility condition assessment, single payment</td><td class="n">${money(12400)}</td>${rowCells(8,{4:12400})}<td class="n" id="mvt"></td></tr>
+</tbody></table></div></div>
+<div class="prompt"><label for="mvnote"><strong>Note for your Budget Analyst</strong></label>
+<div class="inrow"><select id="mvnote" style="width:100%"><option value="">Choose a note…</option><option value="0">Timing.</option><option value="1">Vendor delayed the assessment report; $12,400 moved from November to February. No change to the annual total.</option><option value="2">Assessment cancelled.</option></select></div></div>
+<div class="inrow"><button type="button" class="btn" id="mvchk">Check my update</button><button type="button" class="btn ghost" id="mvhint">Show me how</button></div>
+<div id="mvfb" aria-live="polite"></div>`}
+function moveBind(){
+ const upd=()=>{$('mvt').textContent=money(rowTot(8))};upd();
+ document.querySelectorAll('.pe input').forEach(i=>i.addEventListener('input',upd));
+ $('mvchk').onclick=()=>{const errs=[];
+  MONTHS.forEach((m,mi)=>{const v=num($(`pm8-${mi}`).value),want=mi===7?12400:0;if(v!==want)errs.push(mi===4?'November should be blank or 0 now':mi===7?'February should be $12,400':`${m} should be blank`)});
+  if($('mvnote').value!=='1')errs.push('choose the note that says what changed, why, and the effect');
+  if(!errs.length){$('mvfb').innerHTML='<div class="fb good"><strong>Correct.</strong> The money moved to February, the row still totals $12,400, and your note tells FMD exactly what happened.</div>';done('m4m','Moved, not deleted. Your future months stay accurate!')}
+  else{$('mvfb').innerHTML=`<div class="fb bad"><strong>Not yet.</strong><ul>${errs.map(e=>`<li>${e[0].toUpperCase()+e.slice(1)}.</li>`).join('')}</ul></div>`;budSay('Clear the November cell, type 12400 in February, and pick the most specific note.','think')}};
+ $('mvhint').onclick=()=>{$('pm8-4').value='';$('pm8-7').value=12400;$('mvnote').value='1';upd();$('mvfb').innerHTML='<div class="fb mid">November is cleared, February has $12,400, and the specific note is selected. Select "Check my update."</div>'};
+}
+
+/* ---------- exercise: Monthly Plan ---------- */
+function mpHTML(){return `<p class="lead">Here is a practice Monthly Plan for a full year. Review it like you would before submitting.</p>
+<div class="xl"><div class="tb"><span>${FY}_Spend_Plan_PRACTICE.xlsx · Monthly Plan</span><span>Practice workbook</span></div>
+<div class="grid"><table><thead><tr><th>Category</th>${MONTHS.map(m=>`<th class="n">${m}</th>`).join('')}<th class="n">Plan total</th><th class="n">Budget</th></tr></thead><tbody>
+${CATS.map(c=>`<tr><td>${c}</td>${MP[c].map(v=>`<td class="n">${v?money(v):'–'}</td>`).join('')}<td class="n"><strong>${money(MP[c].reduce((a,b)=>a+b,0))}</strong></td><td class="n">${money(BTA.find(r=>r.c===c).b)}</td></tr>`).join('')}
+<tr><th>Total</th>${MPT.map(v=>`<th class="n">${money(v)}</th>`).join('')}<th class="n">${money(MPT.reduce((a,b)=>a+b,0))}</th><th></th></tr>
+</tbody></table></div></div>
+<p class="sample">Practice data. Scroll sideways to see every month.</p>
+<div class="prompt"><strong>Question 1.</strong> Which month has the highest total planned spending?
+<div class="inrow"><select id="mp1"><option value="">Choose a month…</option>${MONTHS.map((m,i)=>`<option value="${i}">${m}</option>`).join('')}</select></div></div>
+<div class="prompt"><strong>Question 2.</strong> What is the total planned for the first quarter, July through September?
+<div class="inrow"><label for="mp2">Q1 total</label><input id="mp2" inputmode="numeric" placeholder="$0" autocomplete="off"></div></div>
+<div class="prompt"><strong>Question 3.</strong> Capital Outlay has a ${money(34000)} budget but only ${money(27500)} planned. What should you do?
+<div class="inrow"><select id="mp3" style="width:100%"><option value="">Choose…</option><option value="0">Nothing. Plans never match budgets exactly.</option><option value="1">Find out whether another purchase is needed; if not, tell your Budget Analyst that $6,500 may be available.</option><option value="2">Add $6,500 to Capital Outlay in June so the plan matches.</option></select></div></div>
+<div class="inrow"><button type="button" class="btn" id="mpchk">Check my answers</button></div>
+<div id="mpfb" aria-live="polite"></div>`}
+function mpBind(){
+ $('mpchk').onclick=()=>{const out=[];
+  out.push(+$('mp1').value===MP_PEAK&&$('mp1').value!==''?['good',`Question 1 correct: ${MONTHS[MP_PEAK]} at ${money(MPT[MP_PEAK])}, driven by the software renewal and a third pay date.`]:['bad','Question 1: look across the Total row at the bottom. Two months are close, so compare carefully.']);
+  out.push(num($('mp2').value)===MP_Q1?['good',`Question 2 correct: ${money(MPT[0])} + ${money(MPT[1])} + ${money(MPT[2])} = ${money(MP_Q1)}.`]:['bad','Question 2: add the Total row for Jul, Aug, and Sep.']);
+  out.push($('mp3').value==='1'?['good','Question 3 correct: an unplanned gap is money that may lapse. Confirm the need, and if there isn\'t one, let FMD know early so it can be used elsewhere.']:['bad','Question 3: a plan should reflect real expected spending, so adding a fake purchase isn\'t the answer, and ignoring the gap can waste money.']);
+  $('mpfb').innerHTML=out.map(([c,t])=>`<div class="fb ${c}">${t}</div>`).join('');
+  if(out.every(o=>o[0]==='good'))done('mp2','You read the Monthly Plan like a pro: spikes, totals, and gaps!');else budSay('Fix the red ones. For question 1, October and November are very close.','think')};
+}
+
+/* ---------- exercise: monitor ---------- */
+const SUM=[
+ {c:'Personnel Services',b:842000,a:268400,e:0,p:276000},
+ {c:'Supplies and Materials',b:96500,a:31200,e:8900,p:28000},
+ {c:'Other Services and Charges',b:312100,a:74600,e:61300,p:80000},
+ {c:'Capital Outlay',b:34000,a:0,e:27500,p:0}
+];
+function sim3HTML(){return `<p class="lead">It is early November. The October BTA report is loaded. Use the Summary below to complete four tasks.</p>
+<div class="xl"><div class="tb"><span>${FY}_Spend_Plan_PRACTICE.xlsx · Summary (through October)</span><span>Practice workbook</span></div>
+<div class="grid"><table><thead><tr><th>Category</th><th class="n">Budget</th><th class="n">Actual to date</th><th class="n">Encumbrance</th><th class="n">Available</th><th class="n">Planned to date</th><th class="n">Variance</th></tr></thead><tbody>
+${SUM.map((r,i)=>`<tr><td>${r.c}</td><td class="n">${money(r.b)}</td><td class="n">${money(r.a)}</td><td class="n">${money(r.e)}</td><td class="n">${i===2?'<strong>?</strong>':money(r.b-r.a-r.e)}</td><td class="n">${money(r.p)}</td><td class="n">${i===0||i===3?money(r.p-r.a):'<strong>?</strong>'}</td></tr>`).join('')}
+</tbody></table></div></div>
+<p class="sample">Practice data. Four of twelve months have passed, so an even pace would be about 33% spent.</p>
+<div class="prompt"><strong>Task 1.</strong> What is the available balance for Other Services and Charges?
+<div class="inrow"><label for="t1">Available</label><input id="t1" inputmode="numeric" placeholder="$0" autocomplete="off"></div></div>
+<div class="prompt"><strong>Task 2.</strong> Supplies and Materials: planned to date ${money(28000)}, actual ${money(31200)}. Which flag applies? (Green within 5%, yellow above 5% up to 10%, red above 10%.)
+<div class="inrow"><label for="t2">Flag</label><select id="t2"><option value="">Choose…</option><option value="g">Green</option><option value="y">Yellow</option><option value="r">Red</option></select></div></div>
+<div class="prompt"><strong>Task 3.</strong> Other Services and Charges: planned to date ${money(80000)}, actual ${money(74600)}. Which flag applies?
+<div class="inrow"><label for="t3">Flag</label><select id="t3"><option value="">Choose…</option><option value="g">Green</option><option value="y">Yellow</option><option value="r">Red</option></select></div></div>
+<div class="prompt"><strong>Task 4.</strong> Personnel Services has spent ${money(268400)} of ${money(842000)}. What is its spend rate, and is it on pace? (Four of twelve months have passed.)
+<div class="inrow"><label for="t4">Answer</label><select id="t4" style="width:100%"><option value="">Choose…</option><option value="0">About 32%, slightly under an even pace of 33%. On track.</option><option value="1">About 68%, far ahead of pace.</option><option value="2">About 32%, far behind pace.</option></select></div></div>
+<div class="inrow"><button type="button" class="btn" id="mcheck">Check my answers</button><button type="button" class="btn ghost" id="mhint">Show the math</button></div>
+<div id="mfb" aria-live="polite"></div>`}
+function sim3Bind(){
+ $('mcheck').onclick=()=>{const a=num($('t1').value),out=[];
+  out.push(a===176200?['good','Task 1 correct: $312,100 − $74,600 − $61,300 = $176,200.']:['bad','Task 1: subtract both actuals and encumbrances from the budget.']);
+  out.push($('t2').value==='r'?['good','Task 2 correct: $3,200 over a $28,000 plan is about 11.4%, so the line is red and needs an explanation.']:['bad','Task 2: divide the $3,200 overage by the $28,000 planned to date, then compare with the thresholds.']);
+  out.push($('t3').value==='y'?['good','Task 3 correct: $5,400 under an $80,000 plan is 6.75%, so the line is yellow. Check whether a payment slipped to a later month.']:['bad','Task 3: divide the $5,400 difference by the $80,000 planned to date, then compare with the thresholds.']);
+  out.push($('t4').value==='0'?['good','Task 4 correct: $268,400 ÷ $842,000 is about 31.9%, just under the 33% mark. Right on track.']:['bad','Task 4: divide actuals by budget, then compare with 4 ÷ 12, which is about 33%.']);
+  $('mfb').innerHTML=out.map(([c,t])=>`<div class="fb ${c}">${t}</div>`).join('');
+  if(out.every(o=>o[0]==='good'))done('m5b','All four right! You can read the Summary tab with confidence.');else budSay('Use "Show the math" if you need the formulas again.','think')};
+ $('mhint').onclick=()=>{$('mfb').innerHTML=`<div class="fb mid"><strong>The math.</strong><br>Available = Budget − Actual − Encumbrance.<br>Variance % = (Planned to date − Actual to date) ÷ Planned to date, ignoring the sign when you compare with the thresholds.<br>Spend rate = Actual ÷ Budget. Compare with months passed ÷ 12.</div>`};
+}
+
+/* ---------- exercise: build an explanation ---------- */
+const EXP=[
+ {k:'what',l:'What happened',o:['Supplies are over.','Supplies and Materials is $3,200 over plan through October.','We spent money.'],a:1},
+ {k:'why',l:'Why',o:['Because of timing.','The fall athletic field supply order planned for November arrived and was paid in October.','Not sure yet.'],a:1},
+ {k:'next',l:'What happens next',o:['November plan will be reduced by $3,200; no change to the annual total.','We will try to spend less.','Will review later.'],a:0}
+];
+function expHTML(){return `<p class="lead">Supplies and Materials is flagged red: ${money(31200)} actual against ${money(28000)} planned through October. You looked into it and found that a fall field supply order came a month early.</p>
+<div class="task"><span class="n">Your task</span><p>Build a clear explanation by choosing the best phrase for each part.</p></div>
+<div class="sel3">${EXP.map((e,i)=>`<label for="ex${i}">${e.l}<select id="ex${i}"><option value="">Choose…</option>${e.o.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select></label>`).join('')}</div>
+<p><strong>Your explanation</strong></p><div class="sentence" id="exsent"><span class="sample">Your sentence will appear here as you choose.</span></div>
+<div class="inrow"><button type="button" class="btn" id="exchk">Check my explanation</button></div><div id="exfb" aria-live="polite"></div>`}
+function expBind(){
+ const upd=()=>{const parts=EXP.map((e,i)=>$(`ex${i}`).value===''?'':e.o[+$(`ex${i}`).value]).filter(Boolean);$('exsent').innerHTML=parts.length?parts.join(' '):'<span class="sample">Your sentence will appear here as you choose.</span>'};
+ EXP.forEach((e,i)=>$(`ex${i}`).addEventListener('change',()=>{upd();budSay(['Good start. Be specific: which category, and by how much?','Now the reason. What actually caused it?','Last part: what will change in the plan?'][i])}));
+ $('exchk').onclick=()=>{const bad=EXP.filter((e,i)=>$(`ex${i}`).value===''||+$(`ex${i}`).value!==e.a);
+  if(!bad.length){$('exfb').innerHTML='<div class="fb good"><strong>Excellent.</strong> Your explanation says what happened, why, and what comes next. Your Budget Analyst won\'t need to follow up.</div>';done('m5e','That explanation is crystal clear. FMD will love you!')}
+  else{$('exfb').innerHTML=`<div class="fb bad">Revise: ${bad.map(e=>e.l.toLowerCase()).join(', ')}. Pick the most specific option, with amounts and months.</div>`;budSay('Vague phrases like "timing" or "will review later" always lead to follow-up questions. Pick the specific ones.','think')}};
+}
+
+/* ---------- live practice workbook (all tabs linked) ---------- */
+const mArr=o=>MONTHS.map((_,i)=>o[i]!=null?o[i]:'');
+const INS_HTML=`<div class="tabinfo"><h3>${FY} Spend Plan Workbook · Version 3 (practice)</h3>
+<p><strong>Monthly update due:</strong> 10th business day after month-end close<br><strong>Questions:</strong> your division's Budget Analyst, Financial Management Division</p>
+<div class="legend"><span><i style="background:#e7f1fb"></i>Blue: enter or paste data here</span><span><i style="background:#eef0f2"></i>Gray: formula, do not edit</span><span><i style="background:#fff3c4"></i>Yellow: needs your review</span></div>
+<p><strong>Save as:</strong> ${FY}_SpendPlan_[Division]_[MMYY].xlsx, where MMYY is the month of the data (for example, 10${YS} for October ${Y1}), in your division's N Drive folder.</p></div>`;
+function newWB(c){return{ref:c.ref.map(o=>({...o})),next:c.next||null,loaded:!!c.loaded,asof:c.asof,rec:false,rows:c.rows.map(r=>({...r,m:r.m.slice()})),notes:{},tab:c.tab||'ins',lock:false,total:c.total,div:c.div||'Practice division',a:{}}}
+const thruIdx=wb=>{const mm=+String(wb.asof).split('/')[0];return mm>=1&&mm<=12?(mm+5)%12:-1};
+const rowSum=r=>r.m.reduce((a,v)=>a+num(v),0);
+const isCat=(r,ci)=>r.cat!==''&&r.cat!=null&&+r.cat===ci;
+const catPlan=(wb,ci,upto)=>wb.rows.filter(r=>isCat(r,ci)).reduce((a,r)=>a+r.m.reduce((t,v,i)=>t+(upto==null||i<=upto?num(v):0),0),0);
+const monTot=(wb,mi)=>wb.rows.reduce((a,r)=>a+(r.cat===''?0:num(r.m[mi])),0);
+function flagOf(pt,a){if(!pt&&!a)return 'g';if(!pt)return 'r';const q=Math.abs(pt-a)/pt;return q<=.05?'g':q<=.10?'y':'r'}
+const FL={g:'Green',y:'Yellow',r:'Red'};
+function wbHTML(k,title){return `<div class="xl wb"><div class="tb"><span>${title||FY+'_Spend_Plan_PRACTICE.xlsx'}</span><span>Practice workbook · all tabs linked</span></div><div class="fx"><span>Tab</span><code id="${k}-where"></code></div><div class="grid" id="${k}-body"></div><div class="tabs" role="tablist" id="${k}-tabs"></div></div>`}
+function wbRender(wb,k,ch){
+ $(`${k}-tabs`).innerHTML=TABS.map(t=>`<button type="button" role="tab" data-t="${t.k}" class="${wb.tab===t.k?'on':''}" aria-selected="${wb.tab===t.k}">${t.n}</button>`).join('');
+ $(`${k}-where`).textContent=TABS.find(t=>t.k===wb.tab).n;
+ const body=$(`${k}-body`),ti=thruIdx(wb);
+ if(wb.tab==='ins')body.innerHTML=INS_HTML;
+ if(wb.tab==='ref'){const sum=f=>wb.ref.reduce((a,r)=>a+f(r),0);
+  body.innerHTML=(!wb.loaded&&wb.next?`<div class="clip"><strong>Clipboard:</strong> the October BTA report is copied (4 category rows). Cell A5 is selected. How do you want to paste?<div class="pick" id="${k}-paste"><button type="button" data-p="p">Paste (Ctrl+V)</button><button type="button" data-p="v">Paste Values</button><button type="button" data-p="l">Paste Link</button></div></div>`:'')+
+  `<table><tr><th class="rh"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+  <tr><th class="rh">1</th><td>Division</td><td>${wb.div}</td><td></td><td></td><td></td></tr>
+  <tr><th class="rh">2</th><td>Fund / AU</td><td>Park Fund</td><td>AU 10450</td><td></td><td></td></tr>
+  <tr><th class="rh">3</th><td>As-of date</td><td class="in"><input id="${k}-asof" class="ds" style="width:130px" value="${wb.asof}" aria-label="As-of date, cell B3" placeholder="MM/DD/YYYY"></td><td></td><td></td><td></td></tr>
+  <tr><th class="rh">4</th><td><strong>Category</strong></td><td><strong>Budget</strong></td><td><strong>Actuals</strong></td><td><strong>Encumbrance</strong></td><td><strong>Available</strong></td></tr>
+  ${wb.ref.map((r,i)=>`<tr><th class="rh">${i+5}</th><td class="in">${r.c}</td><td class="in n">${money(r.b)}</td><td class="in n">${money(r.a)}</td><td class="in n">${money(r.e)}</td><td class="fm n">${money(r.b-r.a-r.e)}</td></tr>`).join('')}
+  <tr><th class="rh">9</th><td><strong>Control total</strong></td><td class="fm n"><strong>${money(sum(r=>r.b))}</strong></td><td class="fm n">${money(sum(r=>r.a))}</td><td class="fm n">${money(sum(r=>r.e))}</td><td class="fm n">${money(sum(r=>r.b-r.a-r.e))}</td></tr></table>
+  <div class="prompt" style="margin:12px"><strong>BTA report total budget:</strong> ${money(wb.total)} ${wb.loaded?'(October report)':'(the tab still shows September data)'}<div class="inrow"><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="${k}-rec" ${wb.rec?'checked':''} style="width:22px;height:22px;min-height:0"> Control total matches the report total (reconciled)</label></div></div>`}
+ if(wb.tab==='pet'){
+  body.innerHTML=`<table class="pe"><thead><tr><th>#</th><th>Description</th><th>Category</th><th class="n">Planned Amount</th>${MONTHS.map(m=>`<th class="n">${m}</th>`).join('')}<th class="n">Row total</th><th>Check</th><th></th></tr></thead><tbody>
+  ${wb.rows.map((r,i)=>`<tr><td>${i+1}</td><td><input class="ds" id="${k}-d${i}" value="${String(r.d).replace(/"/g,'&quot;')}" aria-label="Description, row ${i+1}"></td><td><select id="${k}-c${i}" aria-label="Category, row ${i+1}"><option value="">Choose…</option>${CATS.map((c,ci)=>`<option value="${ci}" ${isCat(r,ci)?'selected':''}>${c}</option>`).join('')}</select></td><td><input class="amt" id="${k}-a${i}" inputmode="numeric" value="${r.amt}" aria-label="Planned Amount, row ${i+1}"></td>${r.m.map((v,mi)=>`<td><input id="${k}-m${i}-${mi}" inputmode="numeric" value="${v}" aria-label="${MONTHS[mi]}, row ${i+1}"></td>`).join('')}<td class="n" id="${k}-t${i}"></td><td id="${k}-k${i}"></td><td>${r.u?`<button type="button" class="del" data-x="${i}" aria-label="Delete row ${i+1}">×</button>`:''}</td></tr>`).join('')}
+  </tbody></table><div class="inrow" style="padding:0 10px 10px"><button type="button" class="btn ghost" id="${k}-add">+ Add a row</button><span class="sample">Leave a month blank when nothing is planned.</span></div>`;
+  wb.rows.forEach((r,i)=>rowCheck(wb,k,i))}
+ if(wb.tab==='mon'){
+  body.innerHTML=`<table><thead><tr><th>Category</th>${MONTHS.map(m=>`<th class="n">${m}</th>`).join('')}<th class="n">Plan total</th><th class="n">Budget</th><th class="n">Plan − Budget</th></tr></thead><tbody>
+  ${CATS.map((c,ci)=>{const pt=catPlan(wb,ci),b=wb.ref[ci].b;return `<tr><td>${c}</td>${MONTHS.map((m,mi)=>{const v=wb.rows.filter(r=>isCat(r,ci)).reduce((a,r)=>a+num(r.m[mi]),0);return `<td class="fm n">${v?money(v):'–'}</td>`}).join('')}<td class="fm n"><strong>${money(pt)}</strong></td><td class="fm n">${money(b)}</td><td class="fm n${pt-b?' hl':''}">${money(pt-b)}</td></tr>`}).join('')}
+  <tr><th>Total</th>${MONTHS.map((m,mi)=>`<th class="n">${money(monTot(wb,mi))}</th>`).join('')}<th class="n">${money(MONTHS.reduce((a,m,mi)=>a+monTot(wb,mi),0))}</th><th class="n">${money(wb.ref.reduce((a,r)=>a+r.b,0))}</th><th></th></tr></tbody></table>`}
+ if(wb.tab==='sum'){
+  body.innerHTML=`<p style="margin:10px 12px 4px"><strong>Through ${ti>=0?MONTHS[ti]:'?'}</strong> (from the as-of date in Budget Reference, ${wb.asof||'blank'})</p><table><thead><tr><th>Category</th><th class="n">Budget</th><th class="n">Actual to date</th><th class="n">Encumbrance</th><th class="n">Available</th><th class="n">Planned to date</th><th class="n">Variance</th><th class="n">Var %</th><th>Flag</th><th>Explanation</th></tr></thead><tbody>
+  ${wb.ref.map((r,ci)=>{const pt=ti>=0?catPlan(wb,ci,ti):0,v=pt-r.a,f=flagOf(pt,r.a);return `<tr><td>${r.c}</td><td class="fm n">${money(r.b)}</td><td class="fm n">${money(r.a)}</td><td class="fm n">${money(r.e)}</td><td class="fm n">${money(r.b-r.a-r.e)}</td><td class="fm n">${money(pt)}</td><td class="fm n">${money(v)}</td><td class="fm n">${pt?(Math.abs(v)/pt*100).toFixed(1)+'%':'–'}</td><td><span class="tag ${f}">${FL[f]}</span></td><td class="in"><input class="ds" style="width:280px" id="${k}-n${ci}" value="${String(wb.notes[ci]||'').replace(/"/g,'&quot;')}" placeholder="${f==='g'?'Optional':'What, why, what next'}" aria-label="Explanation for ${r.c}"></td></tr>`}).join('')}
+  </tbody></table>`}
+ if(wb.lock)body.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);
+ /* events */
+ $(`${k}-tabs`).querySelectorAll('button').forEach(b=>b.onclick=()=>{wb.tab=b.dataset.t;wbRender(wb,k,ch);ch&&ch('tab')});
+ body.oninput=body.onchange=e=>{if(wb.lock)return;const id=e.target.id||'';let mt;
+  if(id===`${k}-asof`)wb.asof=e.target.value.trim();
+  else if(id===`${k}-rec`)wb.rec=e.target.checked;
+  else if(mt=id.match(new RegExp(`^${k}-([dca])(\\d+)$`))){const r=wb.rows[+mt[2]];if(mt[1]==='d')r.d=e.target.value;if(mt[1]==='c')r.cat=e.target.value===''?'':+e.target.value;if(mt[1]==='a')r.amt=e.target.value;rowCheck(wb,k,+mt[2])}
+  else if(mt=id.match(new RegExp(`^${k}-m(\\d+)-(\\d+)$`))){wb.rows[+mt[1]].m[+mt[2]]=e.target.value;rowCheck(wb,k,+mt[1])}
+  else if(mt=id.match(new RegExp(`^${k}-n(\\d+)$`)))wb.notes[+mt[1]]=e.target.value;
+  ch&&ch('edit')};
+ const pst=$(`${k}-paste`);if(pst)pst.querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(p==='v'){wb.ref=wb.next.map(o=>({...o}));wb.loaded=true;wb.rec=false;wbRender(wb,k,ch);ch&&ch('paste')}else ch&&ch(p==='p'?'badpaste':'badlink')});
+ const add=$(`${k}-add`);if(add)add.onclick=()=>{wb.rows.push({d:'',cat:'',amt:'',m:mArr({}),u:1});wbRender(wb,k,ch);const n=wb.rows.length-1;$(`${k}-d${n}`).focus();ch&&ch('add')};
+ body.querySelectorAll('.del').forEach(b=>b.onclick=()=>{wb.rows.splice(+b.dataset.x,1);wbRender(wb,k,ch);ch&&ch('edit')});
+}
+function rowCheck(wb,k,i){const r=wb.rows[i],t=rowSum(r),a=num(r.amt),tc=$(`${k}-t${i}`),kc=$(`${k}-k${i}`);if(!tc)return;tc.textContent=money(t);
+ if(!a&&!t){kc.textContent='–';kc.className=''}else if(t===a){kc.textContent='OK';kc.className='good'}else{kc.textContent='Off by '+money(Math.abs(a-t));kc.className='bad'}}
+
+/* ---------- practice lab: full October update ---------- */
+const LAB_REF0=[{c:CATS[0],b:280000,a:76200,e:0},{c:CATS[1],b:24000,a:7100,e:900},{c:CATS[2],b:92000,a:18000,e:72000},{c:CATS[3],b:34000,a:0,e:27500}];
+const LAB_REF1=[{c:CATS[0],b:280000,a:105900,e:0},{c:CATS[1],b:24000,a:9800,e:1100},{c:CATS[2],b:92000,a:24000,e:66000},{c:CATS[3],b:34000,a:0,e:27500}];
+const LAB_ROWS=[
+ {d:'Career staff payroll',cat:0,amt:247000,m:PAYS.map(p=>p*9500)},
+ {d:'Summer seasonal staff',cat:0,amt:28800,m:mArr({0:9600,1:9600,11:9600})},
+ {d:'Office and field supplies, quarterly',cat:1,amt:2400,m:mArr({2:600,5:600,8:600,11:600})},
+ {d:'Program and camp supplies',cat:1,amt:20000,m:[1500,2000,2600,1500,1200,2000,1000,1000,2200,1500,1500,2000]},
+ {d:'Software maintenance renewal',cat:2,amt:18000,m:mArr({3:18000})},
+ {d:'Custodial services contract, monthly',cat:2,amt:72000,m:MONTHS.map(()=>6000)},
+ {d:'Zero-turn mower',cat:3,amt:27500,m:mArr({4:27500})}
+];
+const LAB_FILES=['SpendPlan October FINAL.xlsx',`${FY}_SpendPlan_Practice_10${YS}.xlsx`,`${FY}_SpendPlan_Practice_${Y1}-10-31.xlsx`];
+const LT=[
+ {t:'Open the <strong>Budget Reference</strong> tab and paste the October BTA report using the right paste option.',ok:w=>w.loaded,tip:'Click the Budget Reference tab along the bottom of the workbook. The report is already copied. Choose how to paste it.'},
+ {t:`Change the as-of date in cell B3 to <strong>10/31/${Y1}</strong>.`,ok:w=>w.asof===`10/31/${Y1}`,tip:`The as-of date is the blue cell in row 3. Type 10/31/${Y1}. Watch the Summary: it uses this date to decide which months count as "to date."`},
+ {t:`Compare the control total in row 9 with the BTA report total (${money(430000)}). If they match, tick <strong>Reconciled</strong>.`,ok:w=>w.loaded&&w.rec,tip:'Look at row 9, column B. Does it equal $430,000? If yes, tick the box under the table.'},
+ {t:'In the <strong>Planned Entry Table</strong>, add a row: <strong>Holiday program supplies</strong>, $1,600, paid in <strong>December</strong>.',ok:w=>w.rows.some(r=>r.u&&String(r.d).trim().length>2&&isCat(r,1)&&num(r.amt)===1600&&r.m.every((v,i)=>num(v)===(i===5?1600:0))),tip:'Select "+ Add a row" under the table. Type a description, choose Supplies and Materials, enter 1600 as the Planned Amount, then 1600 under Dec.'},
+ {t:'The <strong>software maintenance renewal</strong> invoice will now be paid in <strong>November</strong>. Move the $18,000 from October to November.',ok:w=>{const r=w.rows[4];return num(r.amt)===18000&&num(r.m[3])===0&&num(r.m[4])===18000&&rowSum(r)===18000},tip:'Find row 5. Clear the Oct cell and type 18000 under Nov. The row check should stay OK.'},
+ {t:'Open the <strong>Monthly Plan</strong> tab. What is the total planned for <strong>November</strong> now?',inp:'nov',ok:w=>num(w.rows[4].m[4])===18000&&w.a.nov!=null&&w.a.nov!==''&&num(w.a.nov)===monTot(w,4),tip:'Read the Total row under Nov. It now includes the renewal you moved. Type the amount in the box in this task.'},
+ {t:'Open the <strong>Summary</strong> tab. <strong>Supplies and Materials</strong> is flagged red. Write an explanation in its Explanation cell. The cause: the fall field supply order planned for November arrived and was paid in October.',ok:w=>{const n=String(w.notes[1]||'').trim();return n.length>=40&&/\d|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/i.test(n)},tip:'Use what, why, and what next, with a month or amount. For example: "Fall field supply order arrived in October instead of November. November will come in lower; no change to the annual total."'},
+ {t:'Choose the correct file name for your October update.',inp:'file',ok:w=>w.a.file==='1',tip:`The Instructions tab has the naming rule: ${FY}_SpendPlan_[Division]_[MMYY].xlsx. October ${Y1} is 10${YS}.`}
+];
+let LAB=null;
+function labHTML(){return `<p class="lead">Time to put it all together. You'll do a complete October monthly update in a live practice workbook. Every tab is connected, just like the real file: change the Planned Entry Table and watch the Monthly Plan and Summary update.</p>
+<div class="tasks" id="labtasks"><h3>Your October update checklist</h3><ol>${LT.map((x,i)=>`<li id="lt${i}"><span class="st" aria-hidden="true"></span><div><p>${x.t}</p>${x.inp==='nov'?`<div class="inrow"><label for="lab-nov">November total</label><input id="lab-nov" inputmode="numeric" placeholder="$0" autocomplete="off"></div>`:''}${x.inp==='file'?`<div class="inrow"><select id="lab-file" aria-label="File name" style="max-width:100%"><option value="">Choose a file name…</option>${LAB_FILES.map((f,j)=>`<option value="${j}">${f}</option>`).join('')}</select></div>`:''}</div></li>`).join('')}</ol><p class="res" id="labct" aria-live="polite"></p></div>
+${wbHTML('lab')}<p class="sample">Practice data for a practice division. Fun will guide you task by task. Need a fresh start? <button type="button" class="linkbtn" id="labreset">Reset the practice workbook</button></p>`}
+function labBind(){
+ if(!LAB)LAB=newWB({ref:LAB_REF0,next:LAB_REF1,asof:`09/30/${Y1}`,rows:LAB_ROWS,total:430000});
+ const prevDone=LT.map(x=>x.ok(LAB));
+ const upd=(ev)=>{const okk=LT.map(x=>x.ok(LAB));let cur=okk.indexOf(false);
+  LT.forEach((x,i)=>{const li=$(`lt${i}`);li.classList.toggle('done',okk[i]);li.classList.toggle('cur',i===cur)});
+  const n=okk.filter(Boolean).length;$('labct').textContent=`${n} of ${LT.length} tasks complete`;
+  const newly=okk.findIndex((v,i)=>v&&!prevDone[i]);okk.forEach((v,i)=>prevDone[i]=v);
+  if(ev==='badpaste')budSay('Careful! A regular paste brings the report\'s formatting and can break formulas. Use Paste Values.','think');
+  else if(ev==='badlink')budSay('Paste Link ties the workbook to the report file. If that file moves, everything breaks. Use Paste Values.','think');
+  else if(cur===-1){done('lab','You just did a complete monthly update on your own! That\'s exactly what you\'ll do each month.');$('labct').textContent='All tasks complete. Great work!'}
+  else if(newly>=0)budSay(`Task ${newly+1} done! Next: ${LT[cur].tip}`,'cheer');
+  else if(ev==='init'||ev==='tab')budSay(`Task ${cur+1}: ${LT[cur].tip}`)};
+ $('lab-nov').addEventListener('input',e=>{LAB.a.nov=e.target.value;upd('edit')});
+ $('lab-file').addEventListener('change',e=>{LAB.a.file=e.target.value;if(e.target.value&&e.target.value!=='1')budSay('Not quite. Check the naming rule on the Instructions tab.','think');upd('edit')});
+ if(LAB.a.nov)$('lab-nov').value=LAB.a.nov;if(LAB.a.file)$('lab-file').value=LAB.a.file;
+ $('labreset').onclick=()=>{LAB=null;render()};
+ wbRender(LAB,'lab',upd);upd('init');
+}
+
+/* ---------- exam: knowledge + data entry ---------- */
+const EX_REF=[{c:CATS[0],b:255000,a:123500,e:0},{c:CATS[1],b:18000,a:9400,e:600},{c:CATS[2],b:17000,a:0,e:4800},{c:CATS[3],b:0,a:0,e:0}];
+const EX_ROWS=[
+ {d:'Career staff payroll',cat:0,amt:247000,m:PAYS.map(p=>p*9500)},
+ {d:'Program supplies',cat:1,amt:18000,m:MONTHS.map(()=>1500)},
+ {d:'Tree trimming contract',cat:2,amt:9000,m:mArr({6:9000})},
+ {d:'Fleet GPS subscription renewal',cat:2,amt:4800,m:mArr({7:4800})}
+];
+const only=(r,map)=>r.m.every((v,i)=>num(v)===(map[i]||0));
+const DT=[
+ {t:'Add a row: <strong>Staff training registration</strong>, Other Services and Charges, $2,250, paid in <strong>March</strong>.',ok:w=>w.rows.some(r=>r.u&&String(r.d).trim().length>2&&isCat(r,2)&&num(r.amt)===2250&&only(r,{8:2250})),why:'The new row needs a description, Other Services and Charges, a Planned Amount of $2,250, and $2,250 in Mar only.'},
+ {t:'The <strong>tree trimming contract</strong> ($9,000) moved from January to <strong>April</strong>. Update its row.',ok:w=>{const r=w.rows[2];return r&&num(r.amt)===9000&&only(r,{9:9000})},why:'Jan should be blank and Apr should be $9,000, with the Planned Amount still $9,000.'},
+ {t:'The <strong>Fleet GPS subscription renewal</strong> quote increased to <strong>$5,280</strong>, still paid in February. Update its row.',ok:w=>{const r=w.rows[3];return r&&num(r.amt)===5280&&only(r,{7:5280})},why:'Both the Planned Amount and Feb should be $5,280.'},
+ {t:'Add a row: <strong>Spring seasonal staff</strong>, Personnel Services, $1,500 per pay date in <strong>April and May</strong> only. Practice pay dates: April has 3, May has 2.',ok:w=>w.rows.some(r=>r.u&&String(r.d).trim().length>2&&isCat(r,0)&&num(r.amt)===7500&&only(r,{9:4500,10:3000})),why:'April = 3 × $1,500 = $4,500, May = 2 × $1,500 = $3,000, Planned Amount $7,500, category Personnel Services.'}
+];
+const TOTAL_ITEMS=EXAM.length+DT.length, NEED=Math.ceil(TOTAL_ITEMS*PASS/100);
+let EXW=null;
+function examHTML(){
+ const x=st.x;
+ if(x&&x.p)return `<div class="fb good"><strong>You passed with ${x.s}%.</strong> Continue to finish the course.</div>`;
+ return `<p class="lead">The final assessment has two parts: ${EXAM.length} knowledge questions and ${DT.length} hands-on data entry tasks in a practice workbook. Each item is worth the same. You need ${PASS}% (${NEED} of ${TOTAL_ITEMS}) to pass, and you may retake it.</p>${x?`<div class="fb bad">Your last score was ${x.s}%. Review the modules in the menu if you like, then try again.</div>`:''}
+<h2>Part 1: Knowledge questions</h2>`+qHTML('fx',EXAM)+`
+<h2>Part 2: Data entry</h2>
+<p class="body">It is early January. The December BTA report is already loaded. Complete these four updates in the <strong>Planned Entry Table</strong>. Fun won't give hints during the assessment, but the row checks still work.</p>
+<div class="tasks"><ol>${DT.map((d,i)=>`<li id="dt${i}"><span class="st" aria-hidden="true"></span><div><p><strong>Task ${i+1}.</strong> ${d.t}</p><div class="dtfb"></div></div></li>`).join('')}</ol></div>
+${wbHTML('ex',FY+'_Spend_Plan_ASSESSMENT.xlsx')}
+<button type="button" class="btn" id="exsub">Submit assessment</button><div id="exres" aria-live="polite"></div>`}
+function examBind(){
+ if(st.x&&st.x.p){markDone('fx');return}
+ EXW=newWB({ref:EX_REF,loaded:true,asof:`12/31/${Y1}`,rows:EX_ROWS,total:290000,tab:'pet'});
+ wbRender(EXW,'ex',null);
+ $('exsub').onclick=()=>{
+  const picks=EXAM.map((q,k)=>{const r=document.querySelector(`input[name="fx-${k}"]:checked`);return r?+r.value:-1});
+  if(picks.includes(-1)){$('exres').innerHTML='<p class="res">Answer every question in Part 1 before submitting.</p>';budSay('A question in Part 1 is still blank. Scroll up and check.','think');return}
+  const mc=picks.filter((p,k)=>p===EXAM[k].a).length,dres=DT.map(d=>d.ok(EXW)),dt=dres.filter(Boolean).length;
+  const right=mc+dt,score=Math.round(right/TOTAL_ITEMS*100),pass=score>=PASS;
+  EXAM.forEach((q,k)=>{const fs=$(`fx-q${k}`);fs.querySelectorAll('.opt').forEach((l,j)=>{l.classList.toggle('right',pass&&j===q.a);l.classList.toggle('wrong',j===picks[k]&&j!==q.a)});fs.querySelectorAll('input').forEach(i=>i.disabled=true)});
+  DT.forEach((d,i)=>{const li=$(`dt${i}`);li.classList.add(dres[i]?'done':'miss');li.querySelector('.dtfb').innerHTML=dres[i]?'<div class="fb good">Correct.</div>':`<div class="fb bad">Not quite. ${d.why}</div>`});
+  EXW.lock=true;wbRender(EXW,'ex',null);
+  st.x={s:score,p:pass?1:0};
+  if(LMS){SC.set('cmi.core.score.min',0);SC.set('cmi.core.score.max',100);SC.set('cmi.core.score.raw',score);SC.set('cmi.core.lesson_status',pass?'passed':'incomplete')}
+  save();
+  $('exres').innerHTML=`<div class="fb ${pass?'good':'bad'}"><strong>You scored ${score}%</strong> (${mc} of ${EXAM.length} questions and ${dt} of ${DT.length} data entry tasks). ${pass?'You passed. Select Finish to complete the course.':`You need ${PASS}% to pass. Review the items marked in red. <button type="button" class="btn" id="retake" style="margin-left:8px">Retake</button>`}</div>`;
+  $('exsub').disabled=true;
+  if(pass)done('fx',`${score}%! You passed! Select Finish.`);else{$('retake').onclick=()=>{render();window.scrollTo(0,0)};budSay('Don\'t worry. Read the feedback on the ones in red, then retake it. You can do this.','think')}
+ };
+}
+
+/* ---------- done ---------- */
+function doneHTML(){const d=new Date(),ds=d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+ return `<img class="banner" src="banner.jpg" alt="" style="margin-bottom:0"><div class="cert"><div style="width:90px;margin:0 auto 6px">${budSVG('cheer')}</div><p>Certificate of completion</p><h2>Getting Started with the Budget Planning and Tracking Tool</h2><p>Completed on ${ds}${st.x?` · Final assessment score ${st.x.s}%`:''}</p></div>
+<h2>Quick reference</h2>
+<div class="qr">
+<div><b>Monthly routine</b><br>Run BTA, paste values into Budget Reference, reconcile, update the Planned Entry Table, review the Monthly Plan and Summary, explain flags, save to the N Drive, notify your Budget Analyst.</div>
+<div><b>Lifecycle of a purchase</b><br>Requisition (no change) → PO approved (encumbrance) → invoice paid (actual) → PO closed (leftover released).</div>
+<div><b>Available balance</b><br>Budget − Actuals − Encumbrances</div>
+<div><b>Variance</b><br>Planned to date − Actual to date. Negative means over plan.</div>
+<div><b>Spend rate</b><br>Actuals ÷ Budget, compared with months passed ÷ 12.</div>
+<div><b>Plan when it posts</b><br>Enter amounts in the month the expense hits the financial system.</div>
+<div><b>Personnel Services</b><br>Pay dates × cost per pay date. Two months a year have three. Add seasonal staff only when they work.</div>
+<div><b>Cell colors</b><br>Blue: enter data. Gray: formula, don't edit. Yellow: review.</div>
+<div><b>Good explanations</b><br>What happened, why, and what happens next.</div>
+<div><b>Get help</b><br>Contact your division's Budget Analyst in the Financial Management Division.</div>
+</div>`}
+function doneBind(){markDone('wr');if(LMS&&st.x&&st.x.p){SC.set('cmi.core.lesson_status','passed');SC.commit()}}
+
+/* ---------- boot ---------- */
+function start(saved){
+ loadState(saved);
+ if(st.i>maxAllowed())st.i=maxAllowed();
+ if(!LMS)$('pv').hidden=false;
+ if(matchMedia('(max-width:820px)').matches)$('menudet').open=false;
+ let armed=false;
+ $('unlock').onclick=()=>{st.u=st.u?0:1;$('unlock').textContent=st.u?'Lock screens again':'Unlock all screens';save();renderMenu();updateNext()};
+ $('unlock').textContent=st.u?'Lock screens again':'Unlock all screens';
+ $('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Click again to confirm reset';setTimeout(()=>{armed=false;$('reset').textContent='Reset progress'},4000);return}
+  armed=false;st={i:0,d:{},x:null,u:0};$('reset').textContent='Reset progress';$('unlock').textContent='Unlock all screens';save();render()};
+ $('menu').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+ render();
+}
+addEventListener('pagehide',()=>{save();SC.finish()});
+start(null);
+}
+</script>
+</body>
+</html>
